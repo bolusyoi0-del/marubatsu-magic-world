@@ -5438,7 +5438,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     noah:1149,tsukuyomi:1228,orochi:1071,kagura:1306};
   var hpChantVoiceBank=Object.create(null),hpChantVoiceAudios=[];
   Object.keys(HP_CHANT_VOICE_FILES).forEach(function(id){
-    var voice=new Audio('assets/audio/'+HP_CHANT_VOICE_FILES[id]);voice.preload='auto';voice.volume=1.0;
+    var voice=new Audio('assets/audio/'+HP_CHANT_VOICE_FILES[id]);voice.preload='metadata';voice.volume=1.0;
     hpChantVoiceBank[id]=voice;hpChantVoiceAudios.push(voice);
   });
   function playHpChantVoice(characterId){
@@ -5456,24 +5456,24 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     var source=HP_CHANT_VOICE_DURATIONS_MS[characterId]||0;
     return Math.max(1700,Math.max(actual,source)+220);
   }
-  var soraVictoryVoice=new Audio('assets/audio/asset_047.mp3');soraVictoryVoice.preload='auto';soraVictoryVoice.volume=1.0;
+  var soraVictoryVoice=new Audio('assets/audio/asset_047.mp3');soraVictoryVoice.preload='metadata';soraVictoryVoice.volume=1.0;
   // User-provided Chronoa voice clips: skill cut-in and victory.
-  var chronoaSkillVoice=new Audio('assets/audio/chronoa_skill_voice.mp3');chronoaSkillVoice.preload='auto';chronoaSkillVoice.volume=1.0;
-  var chronoaVictoryVoice=new Audio('assets/audio/chronoa_victory_voice.mp3');chronoaVictoryVoice.preload='auto';chronoaVictoryVoice.volume=1.0;
+  var chronoaSkillVoice=new Audio('assets/audio/chronoa_skill_voice.mp3');chronoaSkillVoice.preload='metadata';chronoaSkillVoice.volume=1.0;
+  var chronoaVictoryVoice=new Audio('assets/audio/chronoa_victory_voice.mp3');chronoaVictoryVoice.preload='metadata';chronoaVictoryVoice.volume=1.0;
   // Rayna: user-provided cut-in and victory voice clips.
-  var raynaSkillVoice=new Audio('assets/audio/rayna_skill_voice.mp3');raynaSkillVoice.preload='auto';raynaSkillVoice.volume=.82;
-  var raynaVictoryVoice=new Audio('assets/audio/rayna_victory_voice.mp3');raynaVictoryVoice.preload='auto';raynaVictoryVoice.volume=.82;
+  var raynaSkillVoice=new Audio('assets/audio/rayna_skill_voice.mp3');raynaSkillVoice.preload='metadata';raynaSkillVoice.volume=.82;
+  var raynaVictoryVoice=new Audio('assets/audio/rayna_victory_voice.mp3');raynaVictoryVoice.preload='metadata';raynaVictoryVoice.volume=.82;
   // Elysia: user-provided cut-in line and victory line.
-  var elysiaSkillVoice=new Audio('assets/audio/elysia_skill_voice.mp3');elysiaSkillVoice.preload='auto';elysiaSkillVoice.volume=1.0;
-  var elysiaVictoryVoice=new Audio('assets/audio/elysia_victory_voice.mp3');elysiaVictoryVoice.preload='auto';elysiaVictoryVoice.volume=1.0;
+  var elysiaSkillVoice=new Audio('assets/audio/elysia_skill_voice.mp3');elysiaSkillVoice.preload='metadata';elysiaSkillVoice.volume=1.0;
+  var elysiaVictoryVoice=new Audio('assets/audio/elysia_victory_voice.mp3');elysiaVictoryVoice.preload='metadata';elysiaVictoryVoice.volume=1.0;
   // Melty: user-provided victory line and special-move cut-in laugh.
-  var meltyVictoryVoice=new Audio('assets/audio/melty_victory_voice.mp3');meltyVictoryVoice.preload='auto';meltyVictoryVoice.volume=1.0;
-  var meltySkillVoice=new Audio('assets/audio/melty_skill_voice.mp3');meltySkillVoice.preload='auto';meltySkillVoice.volume=1.0;
+  var meltyVictoryVoice=new Audio('assets/audio/melty_victory_voice.mp3');meltyVictoryVoice.preload='metadata';meltyVictoryVoice.volume=1.0;
+  var meltySkillVoice=new Audio('assets/audio/melty_skill_voice.mp3');meltySkillVoice.preload='metadata';meltySkillVoice.volume=1.0;
   // Kumari and Neri: user-provided special cut-in and victory voice clips.
-  var kumariSkillVoice=new Audio('assets/audio/kumari_skill_voice.mp3');kumariSkillVoice.preload='auto';kumariSkillVoice.volume=1.0;
-  var kumariVictoryVoice=new Audio('assets/audio/kumari_victory_voice.mp3');kumariVictoryVoice.preload='auto';kumariVictoryVoice.volume=1.0;
-  var neriSkillVoice=new Audio('assets/audio/neri_skill_voice.mp3');neriSkillVoice.preload='auto';neriSkillVoice.volume=1.0;
-  var neriVictoryVoice=new Audio('assets/audio/neri_victory_voice.mp3');neriVictoryVoice.preload='auto';neriVictoryVoice.volume=1.0;
+  var kumariSkillVoice=new Audio('assets/audio/kumari_skill_voice.mp3');kumariSkillVoice.preload='metadata';kumariSkillVoice.volume=1.0;
+  var kumariVictoryVoice=new Audio('assets/audio/kumari_victory_voice.mp3');kumariVictoryVoice.preload='metadata';kumariVictoryVoice.volume=1.0;
+  var neriSkillVoice=new Audio('assets/audio/neri_skill_voice.mp3');neriSkillVoice.preload='metadata';neriSkillVoice.volume=1.0;
+  var neriVictoryVoice=new Audio('assets/audio/neri_victory_voice.mp3');neriVictoryVoice.preload='metadata';neriVictoryVoice.volume=1.0;
   // Dedicated user-provided voices for the four ancient heroes.
   // 'skill' is played with the special-move cut-in; 'victory' with the win scene.
   var FOUR_HERO_TEMP_VOICE_FILES={
@@ -5486,7 +5486,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
   Object.keys(FOUR_HERO_TEMP_VOICE_FILES).forEach(function(id){
     fourHeroTempVoiceBank[id]={};
     ['skill','victory'].forEach(function(kind){
-      var audio=new Audio('assets/audio/'+FOUR_HERO_TEMP_VOICE_FILES[id][kind]);audio.preload='auto';audio.volume=1.0;
+      var audio=new Audio('assets/audio/'+FOUR_HERO_TEMP_VOICE_FILES[id][kind]);audio.preload='metadata';audio.volume=1.0;
       fourHeroTempVoiceBank[id][kind]=audio;fourHeroTempVoiceAudios.push(audio);
     });
   });
@@ -5580,7 +5580,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     var video=document.createElement('video');
     video.className=className||'';video.setAttribute('aria-label',alt||'グラトニースライム');
     video.src=IMG.neriSlime;video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;
-    video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='auto';
+    video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='metadata';
     var play=video.play();if(play&&typeof play.catch==='function')play.catch(function(){});
     return video;
   }
@@ -5667,7 +5667,7 @@ const canvas=document.getElementById('battleIntroCanvas');
 const ctx=canvas.getContext('2d',{alpha:true});
 const impactSource='assets/audio/sfx_vs_impact.mp3';
 const impactVoices=Array.from({length:3},()=>{
- const a=new Audio(impactSource);a.preload='auto';a.volume=.9;return a;
+ const a=new Audio(impactSource);a.preload='metadata';a.volume=.9;return a;
 });
 let soundUnlocked=false, voiceCursor=0, fired={collision:false,vs:false,battleStart:false}, doneCallback=null;
 function unlockSound(){
@@ -6536,7 +6536,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   document.getElementById('victory').addEventListener('click',hideVictory);
   var welzaPlaceVoice = new Audio('assets/audio/sfx_welza_place_boost.mp3');
-  welzaPlaceVoice.preload='auto'; welzaPlaceVoice.volume=1.0;
+  welzaPlaceVoice.preload='metadata'; welzaPlaceVoice.volume=1.0;
   // Boost Welza's placement voice above the normal HTMLAudio volume ceiling.
   var welzaPlaceBoostCtx=null,welzaPlaceBoostGain=null,welzaPlaceBoostReady=false;
   function prepareWelzaPlaceBoost(){
@@ -6567,10 +6567,10 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var welzaSkillVoice = new Audio('assets/audio/asset_061.mp3');
   // User-provided black-hole magic sound, trimmed to match the 2.17s magic animation.
   var welzaBlackholeMagicAudio = new Audio('assets/audio/asset_062.mp3');
-  welzaBlackholeMagicAudio.preload='auto';welzaBlackholeMagicAudio.volume=1.0;
-  welzaSkillVoice.preload='auto';
+  welzaBlackholeMagicAudio.preload='metadata';welzaBlackholeMagicAudio.volume=1.0;
+  welzaSkillVoice.preload='metadata';
   welzaSkillVoice.volume=1.0;
-  welzaVictoryVoice.preload='auto';
+  welzaVictoryVoice.preload='metadata';
 
   welzaVictoryVoice.volume=1.0;
   // BGM volume remains unchanged during all Welza voices and effects.
@@ -6579,12 +6579,12 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
 
   var lunaVictoryVoice = new Audio('assets/audio/asset_063.mp3');
   var drawVoice = new Audio('assets/audio/draw_voice.mp3');
-  drawVoice.preload='auto';drawVoice.volume=1.0;
+  drawVoice.preload='metadata';drawVoice.volume=1.0;
   var koVoice = new Audio('assets/audio/ko_voice.mp3');
-  koVoice.preload='auto';koVoice.volume=1.0;
+  koVoice.preload='metadata';koVoice.volume=1.0;
   // Mika's mark placement sound
   var mikaPlaceSfx = new Audio('assets/audio/asset_065.mp3');
-  mikaPlaceSfx.preload = 'auto';
+  mikaPlaceSfx.preload = 'metadata';
   mikaPlaceSfx.volume = 1.0;
   function playMikaPlaceSfx(){
     try{mikaPlaceSfx.pause();mikaPlaceSfx.currentTime=0;var sp=mikaPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
@@ -6592,14 +6592,14 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
 
   // Luna's mark placement sound
   var lunaPlaceSfx = new Audio('assets/audio/asset_066.mp3');
-  lunaPlaceSfx.preload = 'auto';
+  lunaPlaceSfx.preload = 'metadata';
   lunaPlaceSfx.volume = 1.0;
   function playLunaPlaceSfx(){
     try{lunaPlaceSfx.pause();lunaPlaceSfx.currentTime=0;var sp=lunaPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
   }
   // Haru's mark placement sound
   var haruPlaceSfx = new Audio('assets/audio/asset_067.mp3');
-  haruPlaceSfx.preload = 'auto';
+  haruPlaceSfx.preload = 'metadata';
   haruPlaceSfx.volume = 0.95;
   function playHaruPlaceSfx(){
     try{haruPlaceSfx.pause();haruPlaceSfx.currentTime=0;var sp=haruPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
@@ -6666,7 +6666,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var newSfxBank=Object.create(null);
   Object.keys(NEW_SFX_FILES).forEach(function(key){
     var audio=new Audio('assets/audio/'+NEW_SFX_FILES[key]);
-    audio.preload='auto';audio.volume=1.0;audio.muted=!soundEnabled;
+    audio.preload='metadata';audio.volume=1.0;audio.muted=!soundEnabled;
     newSfxBank[key]=audio;
   });
   function playNewSfx(key){
@@ -6809,7 +6809,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
 
   // Common title/menu/game UI theme. Replaces the former shared normal BGM.
   var normalBgm = new Audio('assets/audio/bgm_common_world.mp3');
-  normalBgm.loop = true; normalBgm.volume = 0.55; normalBgm.preload = 'auto';
+  normalBgm.loop = true; normalBgm.volume = 0.55; normalBgm.preload = 'metadata';
   normalBgm._maruAudioCategory='bgm';
   var normalBgmStarted = false, normalBgmPending = false, battleStarted = false;
   var storyMusicContextActive=false, storyNonBattleBgmActive=null;
@@ -6834,13 +6834,13 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var battleBgm = new Audio('assets/audio/asset_069.mp3');
   battleBgm.loop = true;
   battleBgm.volume = 0.55;
-  battleBgm.preload = 'auto';
+  battleBgm.preload = 'metadata';
   // Final-route Noah boss theme. Kept below the standard BGM base level so
   // the master BGM slider applies an additional safe reduction on mobile.
   var noahStoryBgm = new Audio('assets/audio/noah_final_bgm.mp3');
   noahStoryBgm.loop = true;
   noahStoryBgm.volume = 0.35;
-  noahStoryBgm.preload = 'auto';
+  noahStoryBgm.preload = 'metadata';
   var noahStoryBgmActive = false;
   // Noah-past boss BGM session spans the first fight, time-reversal scene,
   // repeated fight(s), and final result. It ends when Chapter 8 begins.
@@ -6855,7 +6855,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   Object.keys(heroEncounterBgmTracks).forEach(function(id){
     heroEncounterBgmTracks[id].loop=true;
     heroEncounterBgmTracks[id].volume=0.35;
-    heroEncounterBgmTracks[id].preload='auto';
+    heroEncounterBgmTracks[id].preload='metadata';
   });
   var heroEncounterBgmActive = null;
   // Route ambience and route-specific ending themes play outside battles.
@@ -6871,14 +6871,14 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     haru:new Audio('assets/audio/bgm_ending_haru.mp3'),
     final:new Audio('assets/audio/bgm_ending_final.mp3')
   };
-  [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){var track=group[id];track.loop=true;track.volume=0.38;track.preload='auto';track._maruAudioCategory='bgm';});});
+  [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){var track=group[id];track.loop=true;track.volume=0.38;track.preload='metadata';track._maruAudioCategory='bgm';});});
   // Three machine guardians in the final route: one unique looping theme per control stage.
   var controlEncounterBgmTracks={
     1:new Audio('assets/audio/bgm_machine_guardian_1.mp3'),
     2:new Audio('assets/audio/bgm_machine_guardian_2.mp3'),
     3:new Audio('assets/audio/bgm_machine_guardian_3.mp3')
   };
-  Object.keys(controlEncounterBgmTracks).forEach(function(stage){var track=controlEncounterBgmTracks[stage];track.loop=true;track.volume=0.36;track.preload='auto';track._maruAudioCategory='bgm';});
+  Object.keys(controlEncounterBgmTracks).forEach(function(stage){var track=controlEncounterBgmTracks[stage];track.loop=true;track.volume=0.36;track.preload='metadata';track._maruAudioCategory='bgm';});
   var controlEncounterBgmActiveStage=null;
   function stopStoryNonBattleBgm(){
     [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){try{group[id].pause();group[id].currentTime=0;}catch(err){}});});
@@ -6900,7 +6900,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   };
   Object.keys(noahPastDedicatedBgmTracks).forEach(function(id){
     var track=noahPastDedicatedBgmTracks[id];
-    track.loop=true;track.volume=0.38;track.preload='auto';track._maruAudioCategory='bgm';
+    track.loop=true;track.volume=0.38;track.preload='metadata';track._maruAudioCategory='bgm';
   });
   function storyNoahPastBgmForNode(node){
     // The barrier-entry narration (hidden-barrier) is the exact point where the Mechanical Guardian theme begins.
@@ -7018,8 +7018,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var versusModeBattleBgm = new Audio('assets/audio/versus_battle_bgm.mp3');
   [noahStoryBgm,storyModeBattleBgm,versusModeBattleBgm].forEach(function(track){track._maruAudioCategory='bgm';});
   Object.keys(heroEncounterBgmTracks).forEach(function(id){heroEncounterBgmTracks[id]._maruAudioCategory='bgm';});
-  storyModeBattleBgm.loop=true;storyModeBattleBgm.volume=0.35;storyModeBattleBgm.preload='auto';
-  versusModeBattleBgm.loop=true;versusModeBattleBgm.volume=0.35;versusModeBattleBgm.preload='auto';
+  storyModeBattleBgm.loop=true;storyModeBattleBgm.volume=0.35;storyModeBattleBgm.preload='metadata';
+  versusModeBattleBgm.loop=true;versusModeBattleBgm.volume=0.35;versusModeBattleBgm.preload='metadata';
   var storyModeBattleBgmActive=false,versusModeBattleBgmActive=false;
   function startOwnedBattleBgm(track,restart){
     stopStoryNonBattleBgm();
@@ -7166,7 +7166,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     noahStoryBgmActive=false;noahPastBattleBgmSessionActive=false;
     heroEncounterBgmActive=null;controlEncounterBgmActiveStage=null;
     storyModeBattleBgmActive=false;versusModeBattleBgmActive=false;
-    storyNonBattleBgmActive=null;
+    storyNonBattleBgmActive=null;storyMusicContextActive=false;storyEndingBgmLocked=false;
   }
   var aoiFreezeDestroySfx = new Audio('assets/audio/asset_070.mp3');
   aoiFreezeDestroySfx.volume=0.9;
@@ -7181,7 +7181,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
 
   // Mika-only special-move magic sound, edited to fit the 2.1s magic-circle sequence.
   var mikaMagicAudio = new Audio('assets/audio/asset_075.mp3');
-  mikaMagicAudio.preload='auto';mikaMagicAudio.volume=1.0;
+  mikaMagicAudio.preload='metadata';mikaMagicAudio.volume=1.0;
   var gameAudios=[kumariSkillVoice,kumariVictoryVoice,neriSkillVoice,neriVictoryVoice,chronoaSkillVoice,chronoaVictoryVoice,raynaSkillVoice,raynaVictoryVoice,elysiaSkillVoice,elysiaVictoryVoice,meltySkillVoice,meltyVictoryVoice,soraVictoryVoice,aoiVictoryVoice,aoiSkillVoice,aoiPlaceSfx,aoiFreezeLockSfx,aoiFreezeDestroySfx,mikaSkillVoice,mikaSkillSfx,lunaSkillVoice,lunaSkillSfx,haruSkillVoice,haruSkillSfx,haruMagicAudio,haruVictoryVoice,mikaVictoryVoice,lunaVictoryVoice,drawVoice,koVoice,welzaVictoryVoice,welzaSkillVoice,welzaBlackholeMagicAudio,mikaMagicAudio,lunaMagicAudio,mikaPlaceSfx,lunaPlaceSfx,haruPlaceSfx,normalBgm,battleBgm,noahStoryBgm,storyModeBattleBgm,versusModeBattleBgm,welzaPlaceVoice].concat(Object.keys(heroEncounterBgmTracks).map(function(id){return heroEncounterBgmTracks[id];}),Object.keys(storyRouteBgmTracks).map(function(id){return storyRouteBgmTracks[id];}),Object.keys(storyEndingBgmTracks).map(function(id){return storyEndingBgmTracks[id];}),Object.keys(controlEncounterBgmTracks).map(function(id){return controlEncounterBgmTracks[id];}),Object.keys(noahPastDedicatedBgmTracks).map(function(id){return noahPastDedicatedBgmTracks[id];}),hpChantVoiceAudios,fourHeroTempVoiceAudios);
   function applySoundSetting(){
     gameAudios.forEach(function(a){try{a.muted=!soundEnabled;if(!soundEnabled)a.pause();}catch(e){}});
@@ -7467,7 +7467,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.className='hp-ultimate-video-frame four-hero-ultimate-video';
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.controls=false;video.loop=false;video.autoplay=true;video.preload='auto';
+    video.controls=false;video.loop=false;video.autoplay=true;video.preload='metadata';
     video.muted=!soundEnabled;video.volume=1;video.src=src;
     video.addEventListener('playing',startTsukuyomiVideoSound);
     function finish(){
@@ -7502,7 +7502,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=SORA_TORNADO_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7524,7 +7524,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var HARU_SWAP_MAGIC_VIDEO='assets/video/asset_077.webm';
   // Haru-only special-move magic sound, trimmed to match the spatial-swap magic animation.
   var haruMagicAudio=new Audio('assets/audio/asset_078.mp3');
-  haruMagicAudio.preload='auto';haruMagicAudio.volume=1.0;
+  haruMagicAudio.preload='metadata';haruMagicAudio.volume=1.0;
   function playHaruMagicAudio(){try{haruMagicAudio.pause();haruMagicAudio.currentTime=0;var p=haruMagicAudio.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function playHaruSwapMagic(done){
     var stage=document.getElementById('stage');
@@ -7534,7 +7534,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=HARU_SWAP_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7556,7 +7556,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var LUNA_MAGIC_VIDEO='assets/video/asset_079.webm';
   // Luna-only magic effect sound; original separate audio is preserved.
   var lunaMagicAudio=new Audio('assets/audio/asset_080.mp3');
-  lunaMagicAudio.preload='auto';lunaMagicAudio.volume=0.95;
+  lunaMagicAudio.preload='metadata';lunaMagicAudio.volume=0.95;
   function playLunaMagicAudio(){try{lunaMagicAudio.pause();lunaMagicAudio.currentTime=0;var p=lunaMagicAudio.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function playLunaMagic(done){
     var stage=document.getElementById('stage');
@@ -7566,7 +7566,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=LUNA_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7595,7 +7595,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=MIKA_MAGIC_CIRCLE_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7616,7 +7616,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var AOI_MAGIC_CIRCLE_VIDEO='assets/video/aoi_ultimate_freeze_lock.webm';
   // Aoi only: dedicated ice-freeze magic sound, trimmed to match the 2.1s magic-circle video.
   var aoiMagicSfx = new Audio('assets/audio/asset_083.mp3');
-  aoiMagicSfx.preload='auto';aoiMagicSfx.volume=1.0;
+  aoiMagicSfx.preload='metadata';aoiMagicSfx.volume=1.0;
   function playAoiMagicCircle(done){
     if(soundEnabled){try{aoiMagicSfx.pause();aoiMagicSfx.currentTime=0;aoiMagicSfx.volume=1.0;var aoiMagicPlay=aoiMagicSfx.play();if(aoiMagicPlay&&aoiMagicPlay.catch)aoiMagicPlay.catch(function(){});}catch(err){}}
     var stage=document.getElementById('stage');
@@ -7626,7 +7626,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=AOI_MAGIC_CIRCLE_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7663,7 +7663,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';
+    video.muted=true;video.autoplay=true;video.preload='metadata';
     video.src=WELZA_BLACKHOLE_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7681,17 +7681,17 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     catch(err){finish();}
   }
   var soraSkillVoice = new Audio('assets/audio/asset_086.mp3');
-  soraSkillVoice.preload='auto';soraSkillVoice.volume=1.0;
+  soraSkillVoice.preload='metadata';soraSkillVoice.volume=1.0;
   var soraPlaceVoice = new Audio('assets/audio/asset_087.mp3');
-  soraPlaceVoice.preload='auto';soraPlaceVoice.volume=0.8;
+  soraPlaceVoice.preload='metadata';soraPlaceVoice.volume=0.8;
   function playSoraPlaceSfx(){
     if(!soundEnabled)return;
     try{soraPlaceVoice.pause();soraPlaceVoice.currentTime=0;soraPlaceVoice.loop=false;soraPlaceVoice.volume=0.8;var p=soraPlaceVoice.play();if(p&&p.catch)p.catch(function(){});}catch(err){}
   }
   var soraTornadoMagicSfx = new Audio('assets/audio/asset_088.mp3');
-  soraTornadoMagicSfx.preload='auto';soraTornadoMagicSfx.volume=1.0;
+  soraTornadoMagicSfx.preload='metadata';soraTornadoMagicSfx.volume=1.0;
   var soraShuffleWindSfx = new Audio('assets/audio/asset_089.mp3');
-  soraShuffleWindSfx.preload='auto';soraShuffleWindSfx.volume=1.0;soraShuffleWindSfx.loop=true;
+  soraShuffleWindSfx.preload='metadata';soraShuffleWindSfx.volume=1.0;soraShuffleWindSfx.loop=true;
   function playSoraTornadoSfx(){if(!soundEnabled)return;try{soraTornadoMagicSfx.pause();soraTornadoMagicSfx.currentTime=0;soraTornadoMagicSfx.volume=1.0;var p=soraTornadoMagicSfx.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function startSoraShuffleSfx(){if(!soundEnabled)return;try{soraShuffleWindSfx.pause();soraShuffleWindSfx.currentTime=0;soraShuffleWindSfx.loop=true;soraShuffleWindSfx.volume=1.0;var p=soraShuffleWindSfx.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function stopSoraShuffleSfx(){try{soraShuffleWindSfx.pause();soraShuffleWindSfx.currentTime=0;}catch(err){}}
@@ -7700,7 +7700,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null,soundStarted=false;
     video.className='chronoa-sacred-vision-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='auto';video.src=CHRONOA_MAGIC_VIDEO;
+    video.muted=true;video.autoplay=true;video.preload='metadata';video.src=CHRONOA_MAGIC_VIDEO;
     function startSyncedSound(){if(soundStarted)return;soundStarted=true;playChronoaSkillSfx();}
     // `playing` fires when the magic animation really begins, after the character cut-in.
     video.addEventListener('playing',startSyncedSound,{once:true});
@@ -7720,7 +7720,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='rayna-flare-magic-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.muted=!soundEnabled;video.volume=(NEW_SFX_VOLUMES.raynaDragon!==undefined?NEW_SFX_VOLUMES.raynaDragon:.88);video.autoplay=true;video.preload='auto';video.src=RAYNA_DRAGON_VIDEO;
+    video.muted=!soundEnabled;video.volume=(NEW_SFX_VOLUMES.raynaDragon!==undefined?NEW_SFX_VOLUMES.raynaDragon:.88);video.autoplay=true;video.preload='metadata';video.src=RAYNA_DRAGON_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
       video.pause();video.removeAttribute('src');try{video.load();}catch(err){}
@@ -9022,7 +9022,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var stage=document.getElementById('stage'),video=document.createElement('video'),finished=false,timer=null;
     video.className='melty-skill-transition-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='auto';video.autoplay=true;video.src='assets/video/melty_skill_transition.webm';
+    video.preload='metadata';video.autoplay=true;video.src='assets/video/melty_skill_transition.webm';
     video.controls=false;video.loop=false;video.muted=false;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -9695,7 +9695,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
             ?'<img class="tsukuyomi-guard-overlay tsukuyomi-guard-fading" alt="月の結界" src="assets/illustration/tsukuyomi_guard_barrier.webp">'
             :'<span class="tsukuyomi-guard-halo" aria-hidden="true"></span><img class="tsukuyomi-guard-overlay" alt="月の結界" src="assets/illustration/tsukuyomi_guard_barrier.webp">')
           :(!shieldState.expired?'<img class="elysia-shield-overlay" alt="聖なる完全防御" src="'+ELYSIA_SHIELD_GIF+'">':'')):'';
-        var slimeState=neriSlimeAt(i),slimeMarkup=slimeState?'<video class="neri-slime-mark" aria-label="グラトニースライム" autoplay loop muted playsinline preload="auto" src="'+IMG.neriSlime+'"></video>':'';
+        var slimeState=neriSlimeAt(i),slimeMarkup=slimeState?'<video class="neri-slime-mark" aria-label="グラトニースライム" autoplay loop muted playsinline preload="metadata" src="'+IMG.neriSlime+'"></video>':'';
         if(storyIsControlBodyBattle()){
           c.innerHTML=(board[i]?controlBodyMarkMarkup(i):'')+
             (isBlackholeParent(i)?'<img class="blackhole-mark'+(blackholeFading?' blackhole-fade-out':'')+'" alt="ブラックホール" src="'+WELZA_BLACKHOLE_GIF+'">':'')+
@@ -9995,7 +9995,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var stage=document.getElementById('stage'),video=document.createElement('video'),finished=false,timer=null;
     video.className='elysia-skill-transition-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='auto';video.autoplay=true;video.src=ELYSIA_PRAYER_VIDEO;
+    video.preload='metadata';video.autoplay=true;video.src=ELYSIA_PRAYER_VIDEO;
     video.controls=false;video.loop=false;video.muted=false;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -10263,7 +10263,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   var kumariSfxBank=Object.create(null);
   var KUMARI_SFX_FILES={place:'sfx_kumari_place.mp3',charge:'sfx_kumari_charge.mp3',impact:'sfx_kumari_impact.mp3',exit:'sfx_kumari_exit.mp3',finish:'sfx_kumari_finish.mp3'};
-  Object.keys(KUMARI_SFX_FILES).forEach(function(key){var audio=new Audio('assets/audio/'+KUMARI_SFX_FILES[key]);audio.preload='auto';audio.volume=1;audio.muted=!soundEnabled;kumariSfxBank[key]=audio;});
+  Object.keys(KUMARI_SFX_FILES).forEach(function(key){var audio=new Audio('assets/audio/'+KUMARI_SFX_FILES[key]);audio.preload='metadata';audio.volume=1;audio.muted=!soundEnabled;kumariSfxBank[key]=audio;});
   function playKumariSfx(key){
     if(!soundEnabled)return;
     var audio=kumariSfxBank[key];if(!audio)return;
@@ -10280,7 +10280,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='kumari-transition-video';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.autoplay=true;video.preload='auto';video.loop=false;video.src='assets/video/kumari_skill_transition.webm';
+    video.autoplay=true;video.preload='metadata';video.loop=false;video.src='assets/video/kumari_skill_transition.webm';
     // Preserve the audio track embedded in the supplied WebM, subject to the game's sound setting.
     video.muted=!soundEnabled;video.volume=1;
     function finish(){
@@ -11282,7 +11282,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='kumari-transition-video neri-summon-video';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='auto';video.autoplay=true;video.src='assets/video/neri_summon_transition.webm';
+    video.preload='metadata';video.autoplay=true;video.src='assets/video/neri_summon_transition.webm';
     video.controls=false;video.loop=false;video.muted=!soundEnabled;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -15314,10 +15314,14 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     hpBattleMode=false;hpState.active=false;hpState.transition=false;hpRefreshHud();
     stopWatchSeries();stopHpSeries();if(winRunTimer){clearTimeout(winRunTimer);winRunTimer=0;}
     if(cfg.mode==='net'&&room){if(!confirm('通信ルームから退出してタイトルに戻りますか？'))return;leaveNet();}
+    // A title return is a hard BGM boundary: stop every encounter/story owner,
+    // reset each track, then start the shared title/menu theme exactly once.
+    stopAllStoryBgmTracks();
     closePopup('gameSettingsModal');closePopup('helpModal');closePopup('matchMenuModal');closePopup('battleContentModal');
     titleNav.hidden=false;preparationScreen.hidden=true;gameplayArea.hidden=true;
     document.getElementById('netbox').hidden=true;startMatchButton.hidden=true;document.getElementById('stopMatch').hidden=true;document.getElementById('resultActions').hidden=true;document.getElementById('resultModal').hidden=true;
     appRoot.classList.remove('playing');
+    startNormalBgm();
   }
   function chooseModeFromMenu(mode){
     hpBattleMode=false;hpState.active=false;hpRefreshHud();
