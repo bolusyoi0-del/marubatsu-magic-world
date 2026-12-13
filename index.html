@@ -601,6 +601,11 @@ button:focus-visible{outline:3px solid #e45b9d;outline-offset:3px}
 .story-chapter-picker .story-picker-back{margin-top:14px;background:rgba(90,90,110,.8)}
 @media(max-width:520px){.story-chapter-picker .story-chapter-grid{grid-template-columns:1fr}}
 
+
+/* Story Mode: hide only the words "対戦メニュー"; keep the heading space and all controls. */
+#matchMenuModal:has(#storyModePane:not([hidden])) #matchMenuTitle{
+  visibility:hidden;
+}
 </style>
 <style id="chronoa-sacred-vision-styles">
 #board .cell img.chronoa-hourglass-mark{width:84%!important;height:84%!important;object-fit:contain;display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;filter:drop-shadow(0 0 5px rgba(55,150,255,.72));}
@@ -3632,6 +3637,13 @@ h1.title-logo::after{bottom:7px}
 .story-route-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
 .story-team-select-body{display:flex;align-items:center;justify-content:center;min-height:0;overflow:auto;padding:16px}.story-team-select-card{width:min(760px,100%);padding:20px;border:1px solid rgba(220,230,245,.24);border-radius:18px;background:rgba(8,20,38,.92);color:#f2f6ff}.story-team-select-card h2{margin:0 0 10px}.story-team-select-card p{line-height:1.7;color:#c9d5e6}.story-final-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.story-final-team-choice{display:flex;flex-direction:column;gap:9px;min-height:140px;padding:16px;border:1px solid #d8bd83;border-radius:14px;background:linear-gradient(145deg,#283d5a,#14243c);color:#fff;text-align:left}.story-final-team-choice strong{font-size:1.05rem}.story-final-team-choice span{font-size:.82rem;line-height:1.55}.story-final-team-choice small{margin-top:auto;color:#f0dba9}@media(max-width:620px){.story-final-team-grid{grid-template-columns:1fr}.story-final-team-choice{min-height:90px}.story-team-select-card{padding:14px}}
 .story-route-card{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid rgba(210,224,238,.2);border-radius:14px;background:linear-gradient(145deg,rgba(29,50,78,.94),rgba(12,27,49,.96));color:#eff6ff}
+
+/* Critical: story route cards use display:grid, so the native hidden attribute
+   must be enforced explicitly to prevent unreleased routes from appearing. */
+.story-route-card[hidden],
+.history-route-card[hidden]{
+  display:none !important;
+}
 .story-route-card>img{width:74px;height:78px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 8px rgba(0,0,0,.32))}
 .story-route-copy{display:grid;gap:4px;min-width:0}.story-route-copy strong{font-size:1rem;color:#ffe8b7}.story-route-copy span{font-size:.78rem;color:#d7e6f4}.story-route-copy small{font-size:.65rem;letter-spacing:.1em;color:#a8d9c0;font-weight:900}
 .story-route-card button{grid-column:2/4;justify-self:stretch;min-height:38px;border:1px solid #d8bd83;border-radius:9px;background:linear-gradient(135deg,#f5dfae,#cba86b);color:#28364b;font-weight:900}
@@ -4924,6 +4936,11 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
       <span class="menu-title">◯✕世界の世界観</span>
       <small>WORLD &amp; LORE</small>
     </button>
+    <button type="button" class="title-nav-button save-backup-nav-button" data-open-modal="saveBackupModal" aria-label="セーブデータ管理">
+      <span class="menu-symbol" aria-hidden="true">💾</span>
+      <span class="menu-title">セーブデータ管理</span>
+      <small>BACKUP &amp; RESTORE</small>
+    </button>
   </nav>
 
     <div id="netbox" hidden><div class="opts"><input id="code" maxlength="20" placeholder="合言葉(英数字)" autocapitalize="off" autocomplete="off"><button class="nbtn" id="bMk" type="button">つくる</button><button class="nbtn" id="bJoin" type="button">参加</button><button class="nbtn" id="bReady" type="button" hidden>準備OK</button><button class="nbtn" id="bCancelStart" type="button" hidden>開始キャンセル</button><button class="nbtn" id="bQuitMatch" type="button" hidden>試合をやめる</button><button class="nbtn" id="bLeaveRoom" type="button" hidden>部屋から退出</button></div><div class="nm" id="netmsg">同じ合言葉を入れた2人で対戦できます。相手にも同じリンクを開いてもらってね。</div></div>
@@ -5020,6 +5037,23 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
           <div class="sound-mix-row"><label for="effectVolume">演出・ボイス音量</label><output id="effectVolumeValue">85%</output><input id="effectVolume" type="range" min="0" max="100" step="5" value="85"></div>
         </div>
         <p class="sound-mix-note">各キャラクターの音量差はゲーム側で調整し、3つのスライダーで全体を調整できます。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="saveBackupModal" class="modal-layer" hidden role="dialog" aria-modal="true" aria-labelledby="saveBackupTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="閉じる">×</button>
+      <h2 id="saveBackupTitle">セーブデータ管理</h2>
+      <div class="modal-section" id="saveBackupSection">
+        <h3>セーブデータのバックアップ</h3>
+        <p style="font-size:13px;line-height:1.6;opacity:.85;">ストーリーの進行状況や仲間のデータ、ゲーム設定をファイルに保存できます。機種変更時は、そのファイルを使って復元できます。</p>
+        <div class="extra-row" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="chip" id="exportSaveDataButton">セーブデータを保存</button>
+          <button type="button" class="chip" id="importSaveDataButton">セーブデータを復元</button>
+          <input type="file" id="importSaveDataFile" accept=".json,application/json" hidden>
+        </div>
+        <p id="saveBackupStatus" role="status" style="font-size:12px;line-height:1.5;opacity:.8;margin:8px 0 0;">復元すると、現在のセーブデータはバックアップしてから置き換えます。</p>
       </div>
     </div>
   </div>
@@ -13052,6 +13086,12 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var STORY_PREQUEL_STEPS=[
     {type:'scene',nodeId:'prequel:ch1:daily-life',chapter:'前日譚 • 第一章：いつもと変わらない一日',background:'assets/illustration/mika_sky_city.webp',fxTheme:'calm',lines:[
       {speaker:'narrator',text:'浮遊島が雲海を渡り、町にはいつもの鐘の音が響く。空を行き交う小さな船、店先に並ぶ焼き菓子、広場で遊ぶ子どもたち。世界は今日も、穏やかな日常に包まれていた。'},
+      {speaker:'mika',text:'ねえ、昔この世界で◯と✕の勢力が戦ったって話、知ってる？'},
+      {speaker:'luna',text:'ええ。記録では二度あったそうよ。最初の戦争は、昔の◯✕ゲームから生まれた二つの魔法の勢力が争ったものね。最後は和解したそうだけれど……。'},
+      {speaker:'haru',text:'えっ、それなのにどうして二回目の戦争が起きたの？'},
+      {speaker:'luna',text:'和解に納得できなかった人たちもいたみたい。第二次戦争の詳しいことは、分からない部分が多いわ。'},
+      {speaker:'mika',text:'そっか……。でも、今は平和なんだから、ずっと続くといいね！'},
+      {speaker:'haru',text:'うん！ じゃあ今日は、おいしいお菓子を見つけよう！'},
       {speaker:'mika',text:'今日のお菓子はどれにしようかな。うーん……全部おいしそうで迷っちゃう！'},
       {speaker:'luna',text:'そんなに悩むなら、ひとつずつ試してみたら？ 焦らなくても、お店は逃げないわ。'},
       {speaker:'haru',text:'それなら、わたしも一緒に選ぶ！ あっちのお店には、焼きたてのパンもあるみたい！'},
@@ -14474,7 +14514,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     return chapter.split('•')[0].trim();
   }
   function storyShowChapterPicker(routeId){
-    if(!STORY_ROUTE_META[routeId])return;
+    if(!STORY_ROUTE_META[routeId]||!storyRouteIsUnlocked(routeId))return;
+    var routeSave=storySafeLoad(routeId);if(!routeSave||!routeSave.cleared)return;
     storyChapterPickerRoute=routeId;
     var old=document.getElementById('storyChapterPicker');
     if(old)old.remove();
@@ -14506,23 +14547,51 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     routePane.appendChild(picker);
     picker.scrollIntoView({block:'nearest'});
   }
+  // Sequential story-route unlocks. Once a route has been unlocked, keep it unlocked.
+  // This prevents a replay/test save from hiding routes that the player already reached.
+  var STORY_ROUTE_UNLOCK_ORDER=['history_first_war','prequel','mika','luna','haru','final','noah_past','noah_after'];
+  var STORY_ROUTE_UNLOCK_KEY='marubatsu_story_unlocked_routes_v1';
+  function storyLoadUnlockedRouteIds(){try{var raw=localStorage.getItem(STORY_ROUTE_UNLOCK_KEY);var ids=raw?JSON.parse(raw):[];return Array.isArray(ids)?ids.filter(function(id,index,arr){return STORY_ROUTE_UNLOCK_ORDER.indexOf(id)>=0&&arr.indexOf(id)===index;}):[];}catch(e){return [];}}
+  function storyRememberRouteUnlock(routeId){try{var ids=storyLoadUnlockedRouteIds();if(ids.indexOf(routeId)<0){ids.push(routeId);localStorage.setItem(STORY_ROUTE_UNLOCK_KEY,JSON.stringify(ids));}}catch(e){}}
+  function storyRouteIsUnlocked(routeId){
+    var index=STORY_ROUTE_UNLOCK_ORDER.indexOf(routeId);
+    if(index<0)return false;
+    if(index===0){storyRememberRouteUnlock(routeId);return true;}
+    var remembered=storyLoadUnlockedRouteIds();
+    if(remembered.indexOf(routeId)>=0)return true;
+    // A valid save for this route proves it was unlocked previously. Use it to
+    // recover older devices where the permanent unlock list does not exist yet.
+    var ownSave=routeId==='history_first_war'?historyFirstWarLoad():storySafeLoad(routeId);
+    if(ownSave){storyRememberRouteUnlock(routeId);return true;}
+    var previous=STORY_ROUTE_UNLOCK_ORDER[index-1],previousSave;
+    if(previous==='history_first_war'){previousSave=historyFirstWarLoad();}
+    else{previousSave=storySafeLoad(previous);}
+    var unlocked=!!(previousSave&&previousSave.cleared);
+    if(unlocked)storyRememberRouteUnlock(routeId);
+    return unlocked;
+  }
+  function storyUpdateRouteUnlocks(){
+    STORY_ROUTE_UNLOCK_ORDER.forEach(function(routeId){
+      var card=document.querySelector('[data-story-route-card="'+routeId+'"]');
+      if(card)card.hidden=!storyRouteIsUnlocked(routeId);
+    });
+  }
   function storyRenderRoutePane(){
     var noahPastSave=storySafeLoad('noah_past'),noahPastStart=document.querySelector('[data-story-start="noah_past"]'),noahPastContinue=document.querySelector('[data-story-continue="noah_past"]'),noahPastStatus=document.querySelector('[data-story-status="noah_past"]');
     if(noahPastContinue){noahPastContinue.hidden=!(noahPastSave&&!noahPastSave.cleared);noahPastContinue.textContent='続きから';}
     if(noahPastStatus)noahPastStatus.textContent=noahPastSave?(noahPastSave.cleared?'ノア過去編クリア済み':'セーブデータあり'):'プレイ可能';
-    if(noahPastStart)noahPastStart.textContent='章を選択';
+    if(noahPastStart)noahPastStart.textContent=noahPastSave&&noahPastSave.cleared?'章を選択':(noahPastSave?'最初からやり直す':'最初から');
     var noahAfterSave=storySafeLoad('noah_after'),noahAfterCard=document.querySelector('[data-story-route-card="noah_after"]'),noahAfterStart=document.querySelector('[data-story-start="noah_after"]'),noahAfterContinue=document.querySelector('[data-story-continue="noah_after"]'),noahAfterStatus=document.querySelector('[data-story-status="noah_after"]');
-    if(noahAfterCard)noahAfterCard.hidden=false;
     if(noahAfterContinue){noahAfterContinue.hidden=!(noahAfterSave&&!noahAfterSave.cleared);noahAfterContinue.textContent='続きから';}
     if(noahAfterStatus)noahAfterStatus.textContent=noahAfterSave?(noahAfterSave.cleared?'アナザーストーリークリア済み':'セーブデータあり'):'プレイ可能';
-    if(noahAfterStart)noahAfterStart.textContent=noahAfterSave&&!noahAfterSave.cleared?'最初からやり直す':(noahAfterSave&&noahAfterSave.cleared?'もう一度遊ぶ':'章を選択');
+    if(noahAfterStart)noahAfterStart.textContent=noahAfterSave&&!noahAfterSave.cleared?'最初からやり直す':(noahAfterSave&&noahAfterSave.cleared?'章を選択':'最初から');
     var prequelSave=storySafeLoad('prequel'),prequelStart=document.querySelector('[data-story-start="prequel"]'),prequelContinue=document.querySelector('[data-story-continue="prequel"]'),prequelStatus=document.querySelector('[data-story-status="prequel"]');
     if(prequelContinue){prequelContinue.hidden=!(prequelSave&&!prequelSave.cleared);prequelContinue.textContent='続きから';}
     if(prequelStatus)prequelStatus.textContent=prequelSave?(prequelSave.cleared?'前日譚クリア済み':'セーブデータあり'):'プレイ可能';
     if(prequelStart)prequelStart.textContent=prequelSave&&!prequelSave.cleared?'最初からやり直す':(prequelSave&&prequelSave.cleared?'もう一度遊ぶ':'最初から');
     ['mika','luna','haru'].forEach(function(routeId){var save=storySafeLoad(routeId),startBtn=document.querySelector('[data-story-start="'+routeId+'"]'),continueBtn=document.querySelector('[data-story-continue="'+routeId+'"]'),status=document.querySelector('[data-story-status="'+routeId+'"]');if(continueBtn){continueBtn.hidden=!(save&&(!save.cleared||Number(save.scriptVersion)<STORY_SCRIPT_VERSION));continueBtn.textContent=save&&Number(save.scriptVersion)<STORY_SCRIPT_VERSION?'新ストーリーへ':'続きから';}if(status)status.textContent=save?(save.cleared&&Number(save.scriptVersion)>=STORY_SCRIPT_VERSION?'新ストーリークリア済み':(save.cleared?'新ストーリー再挑戦が必要':'セーブデータあり')):'プレイ可能';if(startBtn)startBtn.textContent=save&&!save.cleared?'最初からやり直す':(save&&save.cleared?'もう一度遊ぶ':'最初から');});
     var unlocked=true,card=document.querySelector('[data-story-route-card="final"]'),save=storySafeLoad('final'),start=document.querySelector('[data-story-start="final"]'),cont=document.querySelector('[data-story-continue="final"]'),status=document.querySelector('[data-story-status="final"]');
-    if(card)card.hidden=false;if(start)start.textContent=save&&!save.cleared?'最初からやり直す':(save&&save.cleared?'もう一度遊ぶ':'最初から');if(cont){cont.hidden=!(save&&!save.cleared);cont.textContent=save&&Number(save.finalScriptVersion||0)<STORY_FINAL_SCRIPT_VERSION?'新シナリオへ':'続きから';}if(status)status.textContent='テストプレイ可能・通常クリア記録とは別管理';
+    if(card)card.hidden=false;if(start)start.textContent=save&&!save.cleared?'最初からやり直す':(save&&save.cleared?'もう一度遊ぶ':'最初から');if(cont){cont.hidden=!(save&&!save.cleared);cont.textContent=save&&Number(save.finalScriptVersion||0)<STORY_FINAL_SCRIPT_VERSION?'新シナリオへ':'続きから';}if(status)status.textContent=save&&save.cleared?'最終ルートクリア済み':(save?'セーブデータあり':'プレイ可能');storyUpdateRouteUnlocks();
   }
   var storyTypeTimer=0,storyTypewriterRunning=false,storyTypewriterTarget=null,storyTypewriterButton=null,storyTypewriterFullText='',storyTypewriterChars=[],storyTypewriterIndex=0;
   var storyAudioContext=null,storyLastCueToken='';
@@ -15213,40 +15282,106 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   // enter the battle/story-route state machine used by the main routes or Noah.
   var HISTORY_FIRST_WAR_KEY='marubatsu_history_first_war_v1';
   var HISTORY_FIRST_WAR_PAGES=[
-    {chapter:'序章：遠い昔の地球',title:'地球という星',text:'遠い未来。人々が暮らすこの世界には、かつて「地球」と呼ばれる星が存在していた。そこでは、今では想像もつかないほど昔から、さまざまな文化や遊びが人々の暮らしを彩っていた。その中に、ひとつの小さなゲームがあった。',bg:'earth'},
-    {chapter:'序章：遠い昔の地球',title:'◯✕ゲーム',text:'それは「◯✕ゲーム」。3×3のマス目に、先攻が◯、後攻が✕を交互に書き込んでいく。縦・横・斜めのいずれかに自分の印を3つ並べれば勝利。すべてのマスが埋まっても勝負が決まらなければ引き分けとなる。単純でありながら、先を読む力と駆け引きが必要な遊びだった。',bg:'earth'},
-    {chapter:'序章：遠い昔の地球',title:'受け継がれる遊び',text:'長い年月が流れた。文明は栄え、技術は進歩し、人々の暮らしも大きく変わっていった。それでも、◯✕ゲームは人々の間で受け継がれていた。時代が変わっても、その小さな盤面に向き合う人々の姿は変わらなかった。',bg:'earth'},
-    {chapter:'第一章：二つの魔法の誕生',title:'新たな時代',text:'やがて、文明はさらなる発展を遂げる。かつては科学や技術によって説明されていた現象の中に、人々の知識だけでは理解できない力が見つかり始めた。それは、後に「魔法」と呼ばれることになる力だった。',bg:'magic'},
-    {chapter:'第一章：二つの魔法の誕生',title:'◯と✕の力',text:'魔法の研究が進む中、古くから伝わる◯✕ゲームにも、新たな意味が見いだされていく。盤面に刻まれる二つの印。◯と✕。それらは、単なる遊びの記号ではなく、異なる性質を持つ魔法の象徴として研究されるようになった。やがて、◯の力を扱う者たちと、✕の力を扱う者たちが現れる。',bg:'magic'},
-    {chapter:'第一章：二つの魔法の誕生',title:'二つの勢力',text:'◯の魔法を扱う者たちは、自らの力と技術を磨き、独自の文化を築いていった。一方、✕の魔法を扱う者たちもまた、自分たちの力を発展させていった。こうして、二つの魔法を中心とした異なる勢力が形成されていく。それが、後に歴史を大きく動かすことになる二つの陣営の始まりだった。',bg:'magic'},
-    {chapter:'第二章：始まりの対立',title:'どちらが優れているのか',text:'二つの勢力が発展するにつれ、互いの力を比べる機会も増えていった。そして、ある疑問が人々の間で語られるようになる。◯の魔法と✕の魔法。果たして、どちらの方が優れているのか。',bg:'conflict'},
-    {chapter:'第二章：始まりの対立',title:'小さな言い争い',text:'最初は、互いの力を誇りに思う者たちの、些細な言い争いに過ぎなかった。◯は先攻であるから有利だという者。✕は後攻だからこそ相手の動きを見て戦えるという者。古代の遊びに由来する考え方は、いつしか魔法の優劣を巡る議論へと姿を変えていった。',bg:'conflict'},
-    {chapter:'第二章：始まりの対立',title:'広がる不信',text:'しかし、対立は次第に大きくなっていく。互いの魔法を認めようとしない者が現れ、相手の勢力に対する不信感が広がり始めた。本来は同じ世界で暮らしていた人々が、二つの陣営に分かれていく。小さな意見の違いは、もはや個人同士の問題ではなくなっていた。',bg:'conflict'},
-    {chapter:'第三章：初代◯✕戦争',title:'戦争の始まり',text:'ついに、両勢力の対立は武力衝突へと発展した。◯の魔法を掲げる者たちと、✕の魔法を掲げる者たち。互いに譲ることのできない主張を胸に、二つの勢力は真正面から衝突する。これが、後に「初代◯✕戦争」と呼ばれる大戦の始まりだった。',bg:'war'},
-    {chapter:'第三章：初代◯✕戦争',title:'激化する戦い',text:'戦いは各地へと広がっていった。魔法によって街が破壊され、人々の暮らしは失われていく。勝利を求める者たちは、さらに強い魔法を生み出し、相手を圧倒しようとした。しかし、どれだけ力を高めても、争いが終わることはなかった。',bg:'war'},
-    {chapter:'第三章：初代◯✕戦争',title:'失われていくもの',text:'戦争が長引くにつれて、両勢力は多くのものを失っていった。かつて共に暮らしていた人々も、今では互いを敵として見なすようになっていた。勝利を求めて始まった戦いは、いつしか戦い続けることそのものが目的になりつつあった。そして、長い争いの末に、両勢力はある事実と向き合うことになる。',bg:'war'},
-    {chapter:'第四章：引き分けという真実',title:'忘れられていた原点',text:'戦争を終わらせる方法を探す中で、一部の研究者たちは、古代から伝わる◯✕ゲームの原点に立ち返った。そもそも、二つの魔法の起源となった遊びでは、どちらが本当に強いと証明されていたのだろうか。彼らは、古い記録と膨大な研究結果をもとに、盤面の法則を改めて調べ始めた。',bg:'truth'},
-    {chapter:'第四章：引き分けという真実',title:'明らかになった真実',text:'そして、ひとつの結論にたどり着く。◯が先攻であっても、✕が後攻であっても、双方が最善の手を選び続けた場合、勝敗は決まらない。答えは、引き分けだった。どちらか一方が絶対的に優れているわけではない。二つの力は、互いの存在があってこそ成り立つものだったのだ。',bg:'truth'},
-    {chapter:'第四章：引き分けという真実',title:'戦争を終わらせる決断',text:'この事実は、両勢力に大きな衝撃を与えた。長い間、互いの優劣を証明するために戦い続けてきた。しかし、その争いの原点となった遊びには、そもそも絶対的な勝者など存在しなかった。両勢力の代表者たちは、これ以上争いを続ける意味があるのかを考え始める。そして、戦争を終わらせるための交渉が始まった。',bg:'truth'},
-    {chapter:'第五章：和解、そして残された火種',title:'和平の成立',text:'長い交渉の末、両勢力は和解することを決断した。互いの魔法を否定せず、それぞれの存在を認め合う。こうして、長きにわたった初代◯✕戦争は、ついに終結した。人々は再び平穏な暮らしを取り戻し、二つの勢力の間にも少しずつ交流が戻っていった。',bg:'peace'},
-    {chapter:'第五章：和解、そして残された火種',title:'平和の裏側',text:'戦争は終わった。人々は和平を喜び、世界には平穏が戻った。しかし、すべての者が和解を受け入れたわけではなかった。中には、引き分けという結論に納得できない者たちもいた。「本当に、それで決着したと言えるのだろうか」「いずれ、どちらが上なのか決めるべきではないのか」そんな思いを抱えた者たちは、表向きの平和の中で、静かに不満を募らせていた。',bg:'peace'},
-    {chapter:'第五章：和解、そして残された火種',title:'消えなかった火種',text:'こうして、初代◯✕戦争は歴史の中に幕を閉じた。しかし、和平によってすべてのわだかまりが消えたわけではなかった。かつての争いを忘れられない者たち。そして、いつか再び決着をつけようと考える者たち。彼らの胸に残った思いは、長い年月を経ても消えることはなかった。歴史に刻まれた「和解」という言葉の裏側で、小さな火種は今も静かにくすぶり続けていた。それが、後に再び世界を揺るがすことになるとは、この時代の誰も知る由はなかった。',bg:'peace'}
-  ];
-  function historyFirstWarLoad(){try{var raw=localStorage.getItem(HISTORY_FIRST_WAR_KEY);if(!raw)return null;var data=JSON.parse(raw);if(!data||typeof data!=='object')return null;return {started:!!data.started,cleared:!!data.cleared,page:Math.max(0,Math.min(HISTORY_FIRST_WAR_PAGES.length-1,Number(data.page)||0))};}catch(e){return null;}}
+    {chapter:'序章：遠い昔の地球',title:'地球という星',text:'遠い未来。人々が暮らすこの世界には、かつて「地球」と呼ばれる星が存在していた。そこでは、今では想像もつかないほど昔から、さまざまな文化や遊びが人々の暮らしを彩っていた。その中に、ひとつの小さなゲームがあった。',bg:'earth',image:'assets/illustration/history_first_war_01.webp'},
+    {chapter:'序章：遠い昔の地球',title:'◯✕ゲーム',text:'それは「◯✕ゲーム」。3×3のマス目に、先攻が◯、後攻が✕を交互に書き込んでいく。縦・横・斜めのいずれかに自分の印を3つ並べれば勝利。すべてのマスが埋まっても勝負が決まらなければ引き分けとなる。単純でありながら、先を読む力と駆け引きが必要な遊びだった。',bg:'earth',image:'assets/illustration/history_first_war_02.webp'},
+    {chapter:'序章：遠い昔の地球',title:'受け継がれる遊び',text:'長い年月が流れた。文明は栄え、技術は進歩し、人々の暮らしも大きく変わっていった。それでも、◯✕ゲームは人々の間で受け継がれていた。時代が変わっても、その小さな盤面に向き合う人々の姿は変わらなかった。',bg:'earth',image:'assets/illustration/history_first_war_03.webp'},
+    {chapter:'第一章：二つの魔法の誕生',title:'新たな時代',text:'やがて、文明はさらなる発展を遂げる。かつては科学や技術によって説明されていた現象の中に、人々の知識だけでは理解できない力が見つかり始めた。それは、後に「魔法」と呼ばれることになる力だった。',bg:'magic',image:'assets/illustration/history_first_war_04.webp'},
+    {chapter:'第一章：二つの魔法の誕生',title:'◯と✕の力',text:'魔法の研究が進む中、古くから伝わる◯✕ゲームにも、新たな意味が見いだされていく。盤面に刻まれる二つの印。◯と✕。それらは、単なる遊びの記号ではなく、異なる性質を持つ魔法の象徴として研究されるようになった。やがて、◯の力を扱う者たちと、✕の力を扱う者たちが現れる。',bg:'magic',image:'assets/illustration/history_first_war_05.webp'},
+    {chapter:'第一章：二つの魔法の誕生',title:'二つの勢力',text:'◯の魔法を扱う者たちは、自らの力と技術を磨き、独自の文化を築いていった。一方、✕の魔法を扱う者たちもまた、自分たちの力を発展させていった。こうして、二つの魔法を中心とした異なる勢力が形成されていく。それが、後に歴史を大きく動かすことになる二つの陣営の始まりだった。',bg:'magic',image:'assets/illustration/history_first_war_06.webp'},
+    {chapter:'第二章：始まりの対立',title:'どちらが優れているのか',text:'二つの勢力が発展するにつれ、互いの力を比べる機会も増えていった。そして、ある疑問が人々の間で語られるようになる。◯の魔法と✕の魔法。果たして、どちらの方が優れているのか。',bg:'conflict',image:'assets/illustration/history_first_war_07.webp'},
+    {chapter:'第二章：始まりの対立',title:'小さな言い争い',text:'最初は、互いの力を誇りに思う者たちの、些細な言い争いに過ぎなかった。◯は先攻であるから有利だという者。✕は後攻だからこそ相手の動きを見て戦えるという者。古代の遊びに由来する考え方は、いつしか魔法の優劣を巡る議論へと姿を変えていった。',bg:'conflict',image:'assets/illustration/history_first_war_08.webp'},
+    {chapter:'第二章：始まりの対立',title:'広がる不信',text:'しかし、対立は次第に大きくなっていく。互いの魔法を認めようとしない者が現れ、相手の勢力に対する不信感が広がり始めた。本来は同じ世界で暮らしていた人々が、二つの陣営に分かれていく。小さな意見の違いは、もはや個人同士の問題ではなくなっていた。',bg:'conflict',image:'assets/illustration/history_first_war_09.webp'},
+    {chapter:'第三章：初代◯✕戦争',title:'戦争の始まり',text:'ついに、両勢力の対立は武力衝突へと発展した。◯の魔法を掲げる者たちと、✕の魔法を掲げる者たち。互いに譲ることのできない主張を胸に、二つの勢力は真正面から衝突する。これが、後に「初代◯✕戦争」と呼ばれる大戦の始まりだった。',bg:'war',image:'assets/illustration/history_first_war_10.webp'},
+    {chapter:'第三章：初代◯✕戦争',title:'激化する戦い',text:'戦いは各地へと広がっていった。魔法によって街が破壊され、人々の暮らしは失われていく。勝利を求める者たちは、さらに強い魔法を生み出し、相手を圧倒しようとした。しかし、どれだけ力を高めても、争いが終わることはなかった。',bg:'war',image:'assets/illustration/history_first_war_11.webp'},
+    {chapter:'第三章：初代◯✕戦争',title:'失われていくもの',text:'戦争が長引くにつれて、両勢力は多くのものを失っていった。かつて共に暮らしていた人々も、今では互いを敵として見なすようになっていた。勝利を求めて始まった戦いは、いつしか戦い続けることそのものが目的になりつつあった。そして、長い争いの末に、両勢力はある事実と向き合うことになる。',bg:'war',image:'assets/illustration/history_first_war_12.webp'},
+    {chapter:'第四章：引き分けという真実',title:'忘れられていた原点',text:'戦争を終わらせる方法を探す中で、一部の研究者たちは、古代から伝わる◯✕ゲームの原点に立ち返った。そもそも、二つの魔法の起源となった遊びでは、どちらが本当に強いと証明されていたのだろうか。彼らは、古い記録と膨大な研究結果をもとに、盤面の法則を改めて調べ始めた。',bg:'truth',image:'assets/illustration/history_first_war_13.webp'},
+    {chapter:'第四章：引き分けという真実',title:'明らかになった真実',text:'そして、ひとつの結論にたどり着く。◯が先攻であっても、✕が後攻であっても、双方が最善の手を選び続けた場合、勝敗は決まらない。答えは、引き分けだった。どちらか一方が絶対的に優れているわけではない。二つの力は、互いの存在があってこそ成り立つものだったのだ。',bg:'truth',image:'assets/illustration/history_first_war_14.webp'},
+    {chapter:'第四章：引き分けという真実',title:'戦争を終わらせる決断',text:'この事実は、両勢力に大きな衝撃を与えた。長い間、互いの優劣を証明するために戦い続けてきた。しかし、その争いの原点となった遊びには、そもそも絶対的な勝者など存在しなかった。両勢力の代表者たちは、これ以上争いを続ける意味があるのかを考え始める。そして、戦争を終わらせるための交渉が始まった。',bg:'truth',image:'assets/illustration/history_first_war_15.webp'},
+    {chapter:'第五章：和解、そして残された火種',title:'和平の成立',text:'長い交渉の末、両勢力は和解することを決断した。互いの魔法を否定せず、それぞれの存在を認め合う。こうして、長きにわたった初代◯✕戦争は、ついに終結した。人々は再び平穏な暮らしを取り戻し、二つの勢力の間にも少しずつ交流が戻っていった。',bg:'peace',image:'assets/illustration/history_first_war_16.webp'},
+    {chapter:'第五章：和解、そして残された火種',title:'平和の裏側',text:'戦争は終わった。人々は和平を喜び、世界には平穏が戻った。しかし、すべての者が和解を受け入れたわけではなかった。中には、引き分けという結論に納得できない者たちもいた。「本当に、それで決着したと言えるのだろうか」「いずれ、どちらが上なのか決めるべきではないのか」そんな思いを抱えた者たちは、表向きの平和の中で、静かに不満を募らせていた。',bg:'peace',image:'assets/illustration/history_first_war_17.webp'},
+    {chapter:'第五章：和解、そして残された火種',title:'消えなかった火種',text:'こうして、初代◯✕戦争は歴史の中に幕を閉じた。しかし、和平によってすべてのわだかまりが消えたわけではなかった。かつての争いを忘れられない者たち。そして、いつか再び決着をつけようと考える者たち。彼らの胸に残った思いは、長い年月を経ても消えることはなかった。歴史に刻まれた「和解」という言葉の裏側で、小さな火種は今も静かにくすぶり続けていた。それが、後に再び世界を揺るがすことになるとは、この時代の誰も知る由はなかった。',bg:'peace',image:'assets/illustration/history_first_war_18.webp'}  ];
+  function historyFirstWarLoad(){try{var raw=localStorage.getItem(HISTORY_FIRST_WAR_KEY);if(!raw)return null;var data=JSON.parse(raw);if(!data||typeof data!=='object')return null;return {started:!!data.started,cleared:!!data.cleared,replaying:!!data.replaying,page:Math.max(0,Math.min(HISTORY_FIRST_WAR_PAGES.length-1,Number(data.page)||0))};}catch(e){return null;}}
   function historyFirstWarSave(data){try{localStorage.setItem(HISTORY_FIRST_WAR_KEY,JSON.stringify(data));}catch(e){}}
-  function historyRefreshRouteCard(){var save=historyFirstWarLoad(),start=document.querySelector('[data-history-start]'),cont=document.querySelector('[data-history-continue]'),status=document.querySelector('[data-history-status]');if(start)start.textContent=save&&save.cleared?'もう一度読む':'最初から';if(cont){cont.hidden=!(save&&save.started&&!save.cleared);cont.textContent='続きから';}if(status)status.textContent=save&&save.cleared?'読了済み':save&&save.started?'セーブデータあり':'プレイ可能';}
+  function historyRefreshRouteCard(){var save=historyFirstWarLoad(),start=document.querySelector('[data-history-start]'),cont=document.querySelector('[data-history-continue]'),status=document.querySelector('[data-history-status]');if(start)start.textContent=save&&save.cleared?(save.replaying?'最初から読み直す':'もう一度読む'):'最初から';if(cont){cont.hidden=!(save&&save.started&&(!save.cleared||save.replaying));cont.textContent='続きから';}if(status)status.textContent=save&&save.cleared?(save.replaying?'読了済み・再読中':'読了済み'):save&&save.started?'セーブデータあり':'プレイ可能';}
   function historyFirstWarLayer(){return document.getElementById('historyFirstWarLayer');}
-  function historyFirstWarRender(pageIndex){var layer=historyFirstWarLayer();if(!layer)return;var page=HISTORY_FIRST_WAR_PAGES[pageIndex];if(!page)return;layer.className='history-first-war-layer';layer.dataset.historyBg=page.bg;layer.innerHTML='<div class="history-first-war-shell"><header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header><div class="history-first-war-visual"><div class="history-first-war-placeholder"><span class="history-watermark-o">◯</span><span class="history-watermark-x">✕</span><span class="history-board-mark" aria-hidden="true"><i>◯</i><i></i><i>✕</i><i></i><i>◯</i><i></i><i>✕</i><i></i><i>◯</i></span><small>背景イラスト差し替え予定</small></div><section class="history-first-war-narration"><div class="history-first-war-chapter">'+page.chapter+'</div><h2>'+page.title+'</h2><p>'+page.text+'</p><div class="history-first-war-footer"><span>PAGE '+String(pageIndex+1).padStart(2,'0')+' / '+HISTORY_FIRST_WAR_PAGES.length+'</span><div class="history-first-war-progress"><i style="width:'+(((pageIndex+1)/HISTORY_FIRST_WAR_PAGES.length)*100)+'%"></i></div></div></section></div><footer class="history-first-war-controls"><button type="button" data-history-prev '+(pageIndex===0?'disabled':'')+'>前のページ</button><button type="button" class="history-first-war-next" data-history-next>'+(pageIndex===HISTORY_FIRST_WAR_PAGES.length-1?'読了する':'次へ進む')+'</button></footer></div>';}
-  function historyFirstWarComplete(){var layer=historyFirstWarLayer();if(!layer)return;layer.dataset.historyBg='peace';layer.innerHTML='<div class="history-first-war-shell history-first-war-complete"><header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header><div class="history-complete-body"><div class="history-complete-emblem">◯ <span>✦</span> ✕</div><div class="history-first-war-chapter">HISTORY COMPLETE</div><h2>初代◯✕戦争の記録を読み終えた</h2><p>戦争は終わり、和平が結ばれた。けれども、すべてのわだかまりが消えたわけではなかった。<br>この歴史は、次の時代へと受け継がれていく。</p><div class="history-complete-actions"><button type="button" data-history-replay>もう一度読む</button><button type="button" class="history-first-war-next" data-history-exit>ストーリー選択へ戻る</button></div></div></div>';}
-  function historyFirstWarLaunch(pageIndex){var layer=historyFirstWarLayer();if(!layer)return;var page=Math.max(0,Math.min(HISTORY_FIRST_WAR_PAGES.length-1,Number(pageIndex)||0));closePopup('matchMenuModal');historyFirstWarSave({started:true,cleared:false,page:page});historyFirstWarRender(page);layer.hidden=false;}
-  function historyFirstWarExit(){var layer=historyFirstWarLayer();if(layer)layer.hidden=true;openPopup('matchMenuModal');setMatchMenuScreen('story');storyRenderRoutePane();historyRefreshRouteCard();}
-  function historyFirstWarAdvance(){var save=historyFirstWarLoad()||{started:true,cleared:false,page:0};if(save.page>=HISTORY_FIRST_WAR_PAGES.length-1){historyFirstWarSave({started:true,cleared:true,page:HISTORY_FIRST_WAR_PAGES.length-1});historyFirstWarComplete();historyRefreshRouteCard();return;}save.page++;save.started=true;save.cleared=false;historyFirstWarSave(save);historyFirstWarRender(save.page);}
-  document.addEventListener('click',function(e){var layer=historyFirstWarLayer();if(!layer||layer.hidden)return;if(e.target.closest('[data-history-exit]')){historyFirstWarExit();return;}if(e.target.closest('[data-history-next]')){historyFirstWarAdvance();return;}if(e.target.closest('[data-history-prev]')){var save=historyFirstWarLoad();if(save&&save.page>0){save.page--;historyFirstWarSave(save);historyFirstWarRender(save.page);}return;}if(e.target.closest('[data-history-replay]')){historyFirstWarLaunch(0);return;}});
-  var historyStartButton=document.querySelector('[data-history-start]');if(historyStartButton)historyStartButton.addEventListener('click',function(){var save=historyFirstWarLoad();if(save&&save.started&&!save.cleared&&!confirm('保存されている途中のページからではなく、最初から読み直しますか？'))return;historyFirstWarLaunch(0);});
+  var historyTypewriterTimer=0,historyTypewriterRunning=false,historyTypewriterTarget=null,historyTypewriterButton=null,historyTypewriterFullText='',historyTypewriterChars=[],historyTypewriterIndex=0,historyCurrentPageIndex=0;
+  function historyCancelTypewriter(){
+    if(historyTypewriterTimer){clearTimeout(historyTypewriterTimer);historyTypewriterTimer=0;}
+    historyTypewriterRunning=false;historyTypewriterTarget=null;historyTypewriterButton=null;historyTypewriterFullText='';historyTypewriterChars=[];historyTypewriterIndex=0;
+  }
+  function historyCompleteTypewriter(){
+    if(!historyTypewriterRunning)return false;
+    if(historyTypewriterTimer){clearTimeout(historyTypewriterTimer);historyTypewriterTimer=0;}
+    if(historyTypewriterTarget)historyTypewriterTarget.textContent=historyTypewriterFullText;
+    historyTypewriterRunning=false;
+    if(historyTypewriterButton)historyTypewriterButton.textContent=(historyCurrentPageIndex===HISTORY_FIRST_WAR_PAGES.length-1?'読了する':'次へ進む');
+    historyTypewriterTarget=null;historyTypewriterButton=null;
+    return true;
+  }
+  function historyStartTypewriter(text){
+    historyCancelTypewriter();
+    var layer=historyFirstWarLayer();
+    var target=layer&&layer.querySelector('.history-first-war-body');
+    var button=layer&&layer.querySelector('[data-history-next]');
+    if(!target||!button)return;
+    historyTypewriterFullText=String(text||'');
+    historyTypewriterChars=Array.from(historyTypewriterFullText);
+    historyTypewriterIndex=0;historyTypewriterTarget=target;historyTypewriterButton=button;historyTypewriterRunning=true;
+    button.textContent='全文表示';
+    var reduce=false;
+    try{reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+    if(reduce||historyTypewriterChars.length<2){historyCompleteTypewriter();return;}
+    function tick(){
+      if(!historyTypewriterRunning||!historyTypewriterTarget)return;
+      historyTypewriterIndex=Math.min(historyTypewriterChars.length,historyTypewriterIndex+1);
+      historyTypewriterTarget.textContent=historyTypewriterChars.slice(0,historyTypewriterIndex).join('');
+      if(historyTypewriterIndex>=historyTypewriterChars.length){historyCompleteTypewriter();return;}
+      historyTypewriterTimer=window.setTimeout(tick,21);
+    }
+    historyTypewriterTimer=window.setTimeout(tick,18);
+  }
+  function historyFirstWarRender(pageIndex){
+    var layer=historyFirstWarLayer();if(!layer)return;
+    var page=HISTORY_FIRST_WAR_PAGES[pageIndex];if(!page)return;
+    historyCancelTypewriter();historyCurrentPageIndex=pageIndex;
+    layer.className='history-first-war-layer';
+    layer.dataset.historyBg=page.bg;
+    layer.dataset.historyPage=String(pageIndex+1);
+    layer.innerHTML='<div class="history-first-war-shell history-page-enter">'+
+      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" src="'+page.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
+      '<header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header>'+
+      '<div class="history-first-war-visual"><section class="history-first-war-narration history-narration-enter"><div class="history-first-war-chapter">'+page.chapter+'</div><h2>'+page.title+'</h2><p class="history-first-war-body" aria-live="polite"></p><div class="history-first-war-footer"><span>PAGE '+String(pageIndex+1).padStart(2,'0')+' / '+HISTORY_FIRST_WAR_PAGES.length+'</span><div class="history-first-war-progress"><i style="width:'+(((pageIndex+1)/HISTORY_FIRST_WAR_PAGES.length)*100)+'%"></i></div></div></section></div>'+
+      '<footer class="history-first-war-controls"><button type="button" data-history-prev '+(pageIndex===0?'disabled':'')+'>前のページ</button><button type="button" class="history-first-war-next" data-history-next>全文表示</button></footer></div>';
+    historyStartTypewriter(page.text);
+    // Warm the next image so the page transition does not wait on its first decode.
+    if(pageIndex+1<HISTORY_FIRST_WAR_PAGES.length){var nextArtwork=new Image();nextArtwork.src=HISTORY_FIRST_WAR_PAGES[pageIndex+1].image;}
+  }
+  function historyFirstWarComplete(){
+    var layer=historyFirstWarLayer();if(!layer)return;
+    historyCancelTypewriter();
+    var finalPage=HISTORY_FIRST_WAR_PAGES[HISTORY_FIRST_WAR_PAGES.length-1];
+    layer.dataset.historyBg=finalPage.bg;layer.dataset.historyPage='18';
+    layer.innerHTML='<div class="history-first-war-shell history-first-war-complete history-page-enter">'+
+      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" src="'+finalPage.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
+      '<header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header>'+
+      '<div class="history-complete-body history-narration-enter"><div class="history-complete-emblem">◯ <span>✦</span> ✕</div><div class="history-first-war-chapter">HISTORY COMPLETE</div><h2>初代◯✕戦争の記録を読み終えた</h2><p>戦争は終わり、和平が結ばれた。けれども、すべてのわだかまりが消えたわけではなかった。<br>この歴史は、次の時代へと受け継がれていく。</p><div class="history-complete-actions"><button type="button" data-history-replay>もう一度読む</button><button type="button" class="history-first-war-next" data-history-exit>ストーリー選択へ戻る</button></div></div></div>';
+  }
+  function historyFirstWarLaunch(pageIndex){var layer=historyFirstWarLayer();if(!layer)return;historyCancelTypewriter();var previous=historyFirstWarLoad(),wasCleared=!!(previous&&previous.cleared);var page=Math.max(0,Math.min(HISTORY_FIRST_WAR_PAGES.length-1,Number(pageIndex)||0));closePopup('matchMenuModal');historyFirstWarSave({started:true,cleared:wasCleared,replaying:wasCleared,page:page});historyFirstWarRender(page);layer.hidden=false;}
+  function historyFirstWarExit(){historyCancelTypewriter();var layer=historyFirstWarLayer();if(layer)layer.hidden=true;openPopup('matchMenuModal');setMatchMenuScreen('story');storyRenderRoutePane();historyRefreshRouteCard();}
+  function historyFirstWarAdvance(){if(historyCompleteTypewriter())return;var save=historyFirstWarLoad()||{started:true,cleared:false,replaying:false,page:0};if(save.page>=HISTORY_FIRST_WAR_PAGES.length-1){historyFirstWarSave({started:true,cleared:true,replaying:false,page:HISTORY_FIRST_WAR_PAGES.length-1});historyFirstWarComplete();historyRefreshRouteCard();return;}save.page++;save.started=true;historyFirstWarSave(save);historyFirstWarRender(save.page);}
+  document.addEventListener('click',function(e){var layer=historyFirstWarLayer();if(!layer||layer.hidden)return;if(e.target.closest('[data-history-exit]')){historyFirstWarExit();return;}if(e.target.closest('[data-history-next]')){historyFirstWarAdvance();return;}if(e.target.closest('[data-history-prev]')){if(historyCompleteTypewriter())return;var save=historyFirstWarLoad();if(save&&save.page>0){save.page--;historyFirstWarSave(save);historyFirstWarRender(save.page);}return;}if(e.target.closest('[data-history-replay]')){historyFirstWarLaunch(0);return;}});
+  var historyStartButton=document.querySelector('[data-history-start]');if(historyStartButton)historyStartButton.addEventListener('click',function(){var save=historyFirstWarLoad();if(save&&save.started&&(!save.cleared||save.replaying)&&!confirm(save.cleared?'保存されている再読中のページからではなく、最初から読み直しますか？':'保存されている途中のページからではなく、最初から読み直しますか？'))return;historyFirstWarLaunch(0);});
   var historyContinueButton=document.querySelector('[data-history-continue]');if(historyContinueButton)historyContinueButton.addEventListener('click',function(){var save=historyFirstWarLoad();historyFirstWarLaunch(save?save.page:0);});
-  historyRefreshRouteCard();
-  document.querySelectorAll('[data-story-start]').forEach(function(button){button.addEventListener('click',function(){var routeId=button.getAttribute('data-story-start');if(routeId==='noah_past'){storyShowChapterPicker(routeId);return;}if(routeId==='prequel'){var save=storySafeLoad(routeId);if(save&&!save.cleared&&!confirm('現在の'+STORY_ROUTE_META[routeId].title+'の進行状況を最初からやり直しますか？'))return;closePopup('matchMenuModal');storyTestMode=false;storyStartNew(routeId,0);return;}storyShowChapterPicker(routeId);});});
-  document.querySelectorAll('[data-story-continue]').forEach(function(button){button.addEventListener('click',function(){var routeId=button.getAttribute('data-story-continue');closePopup('matchMenuModal');if(routeId==='prequel')storyTestMode=false;storyResume(routeId);});});
+  historyRefreshRouteCard();storyUpdateRouteUnlocks();
+  document.querySelectorAll('[data-story-start]').forEach(function(button){button.addEventListener('click',function(){
+    var routeId=button.getAttribute('data-story-start');
+    if(!storyRouteIsUnlocked(routeId))return;
+    var save=storySafeLoad(routeId);
+    if(save&&save.cleared){storyShowChapterPicker(routeId);return;}
+    if(save&&!save.cleared&&!confirm('現在の'+STORY_ROUTE_META[routeId].title+'の進行状況を最初からやり直しますか？'))return;
+    closePopup('matchMenuModal');storyTestMode=false;storyStartNew(routeId,0);
+  });});
+  document.querySelectorAll('[data-story-continue]').forEach(function(button){button.addEventListener('click',function(){var routeId=button.getAttribute('data-story-continue');if(!storyRouteIsUnlocked(routeId))return;closePopup('matchMenuModal');storyTestMode=false;storyResume(routeId);});});
 
   function openPopup(id){var el=document.getElementById(id);if(el)el.hidden=false;}
   function closePopup(el){if(typeof el==='string')el=document.getElementById(el);if(el)el.hidden=true;}
@@ -16749,10 +16884,102 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 .history-complete-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
 @media(max-width:620px){.history-first-war-shell{height:96dvh;min-height:0;border-radius:14px}.history-first-war-topbar{padding:10px 11px}.history-first-war-exit{min-height:38px;padding:7px 9px;font-size:.78rem}.history-first-war-visual{padding:10px}.history-first-war-narration{padding:17px 16px}.history-first-war-narration p{line-height:1.86}.history-first-war-footer{margin-top:17px}.history-first-war-controls{padding:10px 11px calc(10px + env(safe-area-inset-bottom,0px))}.history-first-war-controls button{flex:1;padding:8px 10px}.history-first-war-controls .history-first-war-next{min-width:0}.history-board-mark{width:65vw}.history-first-war-placeholder>small{top:10px;right:10px}}
 @media(max-height:600px) and (orientation:landscape){.history-first-war-shell{height:98dvh}.history-first-war-visual{padding:8px 18px}.history-first-war-narration{padding:12px 18px}.history-first-war-narration h2{margin:5px 0 7px;font-size:1.2rem}.history-first-war-narration p{font-size:.9rem;line-height:1.55}.history-first-war-footer{margin-top:10px}.history-first-war-topbar{padding:7px 12px}.history-first-war-controls{padding:7px 12px}}
+
+/* Historical story illustration layer and gentle page-transition treatment. */
+.history-first-war-shell{background:#071a38}
+.history-first-war-bg-layer{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(145deg,#0a2147,#081632 70%,#061126);pointer-events:none}
+.history-first-war-artwork{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;opacity:1;transform:scale(1.015);animation:historyArtworkReveal .82s cubic-bezier(.2,.72,.25,1) both}
+.history-first-war-bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,25,.08),rgba(4,12,30,.02) 35%,rgba(4,12,30,.18) 100%)}
+.history-first-war-magic-glow{position:absolute;inset:0;opacity:.22;background:radial-gradient(ellipse at 18% 18%,rgba(255,207,125,.16),transparent 34%),radial-gradient(ellipse at 84% 78%,rgba(155,104,255,.16),transparent 36%);mix-blend-mode:screen;animation:historyMagicBreath 5.5s ease-in-out infinite alternate}
+.history-first-war-topbar,.history-first-war-visual,.history-first-war-controls{position:relative;z-index:2}
+.history-first-war-topbar{background:rgba(4,14,29,.38);backdrop-filter:blur(7px)}
+.history-first-war-visual{align-items:center;padding:clamp(10px,2.5vw,24px)}
+.history-first-war-narration{width:min(820px,100%);max-height:100%;padding:clamp(17px,3vw,30px);background:linear-gradient(145deg,rgba(5,17,38,.66),rgba(5,15,33,.76));border-color:rgba(232,214,174,.48);backdrop-filter:blur(6px);box-shadow:0 12px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.history-first-war-narration h2{margin:8px 0 12px}
+.history-first-war-narration p{min-height:3.4em;text-shadow:0 1px 4px rgba(0,0,0,.42)}
+.history-first-war-controls{background:rgba(4,14,29,.48);backdrop-filter:blur(7px)}
+.history-page-enter{animation:historyPageEnter .48s ease-out both}
+.history-narration-enter{animation:historyNarrationEnter .52s .08s ease-out both}
+@keyframes historyPageEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes historyArtworkReveal{from{opacity:.35;transform:scale(1.045);filter:brightness(.72)}to{opacity:1;transform:scale(1.015);filter:brightness(1)}}
+@keyframes historyNarrationEnter{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes historyMagicBreath{from{opacity:.12}to{opacity:.3}}
+@media(min-width:700px){.history-first-war-artwork{object-fit:contain;background:#071a38}.history-first-war-narration{width:min(760px,92%)}}
+@media(max-width:620px){.history-first-war-visual{padding:10px}.history-first-war-narration{padding:16px 15px;max-height:100%;background:rgba(5,16,35,.64)}.history-first-war-narration p{font-size:clamp(.92rem,4vw,1.02rem);line-height:1.82}.history-first-war-footer{margin-top:16px}}
+@media(max-height:600px) and (orientation:landscape){.history-first-war-visual{padding:7px 14px}.history-first-war-narration{padding:10px 14px}.history-first-war-narration h2{margin:4px 0 6px}.history-first-war-narration p{min-height:0;font-size:.88rem;line-height:1.48}.history-first-war-footer{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.history-page-enter,.history-narration-enter,.history-first-war-artwork,.history-first-war-magic-glow{animation:none!important;transform:none!important;filter:none!important}}
 </style>
 
 
 <div id="historyFirstWarLayer" class="history-first-war-layer" hidden aria-modal="true" role="dialog" aria-label="歴史編：初代◯✕戦争"></div>
 
+
+<script>
+(function(){
+  'use strict';
+  var PREFIX='marubatsu_';
+  var FORMAT='marubatsu-save-backup';
+  function collectSaveData(){
+    var data={};
+    for(var i=0;i<localStorage.length;i++){
+      var key=localStorage.key(i);
+      if(key&&key.indexOf(PREFIX)===0)data[key]=localStorage.getItem(key);
+    }
+    return data;
+  }
+  function makeBackup(){
+    return {format:FORMAT,version:1,createdAt:new Date().toISOString(),game:'◯✕魔法世界',data:collectSaveData()};
+  }
+  function downloadBackup(suffix){
+    var payload=makeBackup();
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='marubatsu-save-'+(suffix||new Date().toISOString().replace(/[:.]/g,'-'))+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    return payload;
+  }
+  function status(message,isError){
+    var el=document.getElementById('saveBackupStatus');
+    if(el){el.textContent=message;el.style.color=isError?'#c33':'';}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var exportButton=document.getElementById('exportSaveDataButton');
+    var importButton=document.getElementById('importSaveDataButton');
+    var fileInput=document.getElementById('importSaveDataFile');
+    if(exportButton)exportButton.addEventListener('click',function(){
+      try{var data=downloadBackup();status('バックアップファイルを保存しました。大切に保管してね。');}
+      catch(e){status('保存できませんでした。端末の空き容量やブラウザの設定を確認してね。',true);}
+    });
+    if(importButton&&fileInput)importButton.addEventListener('click',function(){fileInput.value='';fileInput.click();});
+    if(fileInput)fileInput.addEventListener('change',function(){
+      var file=fileInput.files&&fileInput.files[0];if(!file)return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{
+          var backup=JSON.parse(String(reader.result||''));
+          if(!backup||backup.format!==FORMAT||backup.version!==1||!backup.data||typeof backup.data!=='object'||Array.isArray(backup.data))throw new Error('invalid format');
+          var keys=Object.keys(backup.data);
+          if(!keys.length)throw new Error('empty backup');
+          keys.forEach(function(key){if(key.indexOf(PREFIX)!==0||typeof backup.data[key]!=='string')throw new Error('invalid key');});
+          if(!window.confirm('現在のセーブデータを自動バックアップしてから、このファイルの内容に置き換えます。よろしいですか？'))return;
+          // Keep a downloadable copy of the current device's data before replacing it.
+          downloadBackup('復元前バックアップ-'+new Date().toISOString().replace(/[:.]/g,'-'));
+          var existing=[];
+          for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(PREFIX)===0)existing.push(k);}
+          existing.forEach(function(k){localStorage.removeItem(k);});
+          keys.forEach(function(k){localStorage.setItem(k,backup.data[k]);});
+          status('復元が完了しました。ゲームを再読み込みします。');
+          setTimeout(function(){window.location.reload();},900);
+        }catch(e){status('復元できませんでした。◯✕魔法世界で作成したバックアップファイルか確認してね。',true);}
+      };
+      reader.onerror=function(){status('ファイルを読み込めませんでした。',true);};
+      reader.readAsText(file,'UTF-8');
+    });
+  });
+})();
+</script>
 </body>
 </html>
