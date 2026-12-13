@@ -625,7 +625,7 @@ button:focus-visible{outline:3px solid #e45b9d;outline-offset:3px}
 </style>
 
 <meta name="theme-color" content="#172554">
-<meta name="x-ui-build" content="2026-12-13-ios-lazy-media-1">
+<meta name="x-ui-build" content="2026-12-13-ios-performance-2">
 <meta name="application-name" content="マルバツバトル">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -5285,6 +5285,15 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  // iPhone/iPad Safari performance profile. Keep the same effects and artwork,
+  // but avoid rendering transparent canvases at the full 2x/3x device pixel ratio.
+  var MARU_IOS_DEVICE = /iPhone|iPad|iPod/i.test(navigator.userAgent||'') ||
+    (navigator.platform==='MacIntel' && Number(navigator.maxTouchPoints||0)>1);
+  function maruCanvasDpr(){
+    var deviceRatio=window.devicePixelRatio||1;
+    return MARU_IOS_DEVICE ? Math.min(1.25,deviceRatio) : Math.min(2,deviceRatio);
+  }
+
   // Match-scoped timeout guard: stopping a match cancels pending CPU/skill actions
   // without touching Supabase presence/reconnect timers later in the script.
   var matchEpoch=0,activeMatchTimeouts=[],elysiaViewportGuardCleanup=null;
@@ -5738,13 +5747,13 @@ const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const easeOut=(x)=>1-Math.pow(1-clamp(x),3);
 const easeInOut=(x)=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 function resize(){
- const r=app.getBoundingClientRect(); W=1920;H=1080;dpr=Math.min(2,window.devicePixelRatio||1);
+ const r=app.getBoundingClientRect(); W=1920;H=1080;dpr=maruCanvasDpr();
  canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
 }
 window.addEventListener('resize',resize,{passive:true});resize();
 function seeded(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-const particles=Array.from({length:190},(_,i)=>({
+const particles=Array.from({length:MARU_IOS_DEVICE?118:190},(_,i)=>({
  side:i%2?1:-1, lane:seeded(i+4), depth:.35+seeded(i+41)*.95,
  speed:.35+seeded(i+73)*.9, size:.7+seeded(i+94)*2.2,
  phase:seeded(i+121)*TAU, hue:i%2?0:1
@@ -9710,7 +9719,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   function render(){
     var previousRosterScrollLeft=0;
-    if(typeof pickEl!=='undefined'&&pickEl){var currentRosterScroller=pickEl.querySelector('.character-roster-scroll-shell .cards');if(currentRosterScroller)previousRosterScrollLeft=currentRosterScroller.scrollLeft||0;}
+    var preparationVisible=!document.getElementById('preparationScreen').hidden;
+    if(preparationVisible&&typeof pickEl!=='undefined'&&pickEl){var currentRosterScroller=pickEl.querySelector('.character-roster-scroll-shell .cards');if(currentRosterScroller)previousRosterScrollLeft=currentRosterScroller.scrollLeft||0;}
     if(typeof captureUltimateVideoReferenceEdge==='function')captureUltimateVideoReferenceEdge();
     if(chronoaHourglassIndices.length)pruneChronoaHourglasses();
     hpTrackBoardCountChanges();
@@ -9804,6 +9814,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
       h+='<div class="hp-chant-row"><button type="button" class="hp-chant-button" data-hp-action="chant"'+(chantReady?'':' disabled')+' aria-label="詠唱。HPと魔力を20回復。1ラウンド1回">'+
         '<span class="hp-chant-icon">✧</span><span class="hp-chant-copy"><strong>詠唱</strong><small>'+chantDescription+'</small></span><span class="hp-chant-key">'+(controlEnemyTurn?'WAIT':(chantUsed?'USED':'RECOVER'))+'</span></button></div>';
     }
+    if(preparationVisible){
     var pk='';
     var order=characterPickOrder();
     if(pickStep>order.length)pickStep=order.length;
@@ -9870,11 +9881,12 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
         updateRosterScrollControls();
       },80);
     }
+    }
     skillsEl.innerHTML=h;
     var n=names();
     document.getElementById('score').innerHTML=
       '<div>'+n.O+'<br><b>'+score.O+'</b></div><div>ひきわけ<br><b>'+score.D+'</b></div><div>'+n.X+'<br><b>'+score.X+'</b></div>';
-    renderExtraSettings();
+    if(preparationVisible)renderExtraSettings();
     hpRefreshHud();
   }
   function renderExtraSettings(){
@@ -14781,7 +14793,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     if(!remaining.length)return;
     var cards=remaining.map(function(id){var team=STORY_FINAL_TEAMS[id],names=team.members.map(function(cid){return CH[cid].name;}).join('・');return '<button type="button" class="story-final-team-choice" data-story-action="select-final-team" data-team="'+id+'"><strong>'+team.label+'</strong><span>'+names+'</span><small>このチームで出撃</small></button>';}).join('');
     var layer=storyEnsureLayer();layer.hidden=false;storyPhase='node';
-    layer.innerHTML='<div class="story-shell story-cinematic story-team-select-screen" data-story-fx="finale"><img class="story-background" src="'+storyGetBackground(node)+'" alt=""><div class="story-topbar"><span class="story-chapter-label">出撃チーム選択</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-team-select-body"><div class="story-team-select-card"><h2>出撃するチームを選んでね</h2><p>選んだチームの4人全員が参加します。</p><div class="story-final-team-grid">'+cards+'</div></div></div></div>';
+    layer.innerHTML='<div class="story-shell story-cinematic story-team-select-screen" data-story-fx="finale"><img class="story-background" decoding="async" src="'+storyGetBackground(node)+'" alt=""><div class="story-topbar"><span class="story-chapter-label">出撃チーム選択</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-team-select-body"><div class="story-team-select-card"><h2>出撃するチームを選んでね</h2><p>選んだチームの4人全員が参加します。</p><div class="story-final-team-grid">'+cards+'</div></div></div></div>';
     storySave();
   }
 
@@ -14789,7 +14801,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var used=storyFinalState.noahUsedCharacters||[],draft=storyFinalState.noahDraftTeam||[];
     var cards=STORY_FINAL_CHARACTERS.map(function(id){var isUsed=used.indexOf(id)>=0,isSelected=draft.indexOf(id)>=0;return '<button type="button" class="story-noah-character-choice'+(isSelected?' is-selected':'')+(isUsed?' is-used':'')+'" data-story-action="toggle-noah-character" data-character="'+id+'" '+(isUsed?'disabled':'')+'><img src="'+storySpeakerArt(id)+'" alt=""><strong>'+CH[id].name+'</strong><small>'+(isUsed?'出撃済み':(isSelected?'選択中':'選択する'))+'</small></button>';}).join('');
     var canConfirm=draft.length===3,layer=storyEnsureLayer();layer.hidden=false;storyPhase='node';
-    layer.innerHTML='<div class="story-shell story-cinematic story-team-select-screen" data-story-fx="finale"><img class="story-background" src="'+storyGetBackground(node)+'" alt=""><div class="story-topbar"><span class="story-chapter-label"></span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-team-select-body"><div class="story-team-select-card story-character-select-card"><h2>ノアと戦う3人を選んでね</h2><div class="story-noah-pick-count">選択中：'+draft.length+'／3</div><div class="story-noah-character-grid">'+cards+'</div><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="confirm-noah-team" '+(canConfirm?'':'disabled')+'>この3人で戦闘へ</button></div></div></div></div>';storySave();
+    layer.innerHTML='<div class="story-shell story-cinematic story-team-select-screen" data-story-fx="finale"><img class="story-background" decoding="async" src="'+storyGetBackground(node)+'" alt=""><div class="story-topbar"><span class="story-chapter-label"></span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-team-select-body"><div class="story-team-select-card story-character-select-card"><h2>ノアと戦う3人を選んでね</h2><div class="story-noah-pick-count">選択中：'+draft.length+'／3</div><div class="story-noah-character-grid">'+cards+'</div><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="confirm-noah-team" '+(canConfirm?'':'disabled')+'>この3人で戦闘へ</button></div></div></div></div>';storySave();
   }
   function storyDialogueLinesForNode(node){
     var source=node&&Array.isArray(node.lines)?node.lines:[];
@@ -14843,13 +14855,13 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var noahFinaleStage=line&&allowedNoahFinaleStages.indexOf(line.noahFinaleStage)>=0?line.noahFinaleStage:'';
     var noahFinaleStageAttr=noahFinaleStage?' data-noah-finale-stage="'+noahFinaleStage+'"':'';
     var noahDissolveClass=noahFinaleStage.indexOf('farewell-')===0?' story-portrait-noah-dissolve':'';
-    var portraitMarkup=portraitMode==='narrator'?'':'<img class="story-portrait '+(important?'story-portrait-enter story-portrait-emphasis':'story-portrait-enter')+noahDissolveClass+'" src="'+portraitSource+'" alt="'+storySpeakerName(speaker)+'">';
+    var portraitMarkup=portraitMode==='narrator'?'':'<img class="story-portrait '+(important?'story-portrait-enter story-portrait-emphasis':'story-portrait-enter')+noahDissolveClass+'" decoding="async" src="'+portraitSource+'" alt="'+storySpeakerName(speaker)+'">';
     layer.hidden=false;
-    layer.innerHTML='<div class="story-shell story-cinematic story-dialogue-screen" data-story-fx="'+theme+'"'+noahFinaleStageAttr+'><img class="story-background" src="'+storyGetBackground(node)+'" alt="">'+(node.backgroundOverlay?'<img class="story-background-overlay" src="'+node.backgroundOverlay+'" alt="" aria-hidden="true">':'')+'<div class="story-fx-overlay" aria-hidden="true"></div><div class="story-noah-final-light" aria-hidden="true"></div><div class="story-noah-wake-shutters" aria-hidden="true"><i class="story-noah-shutter-top"></i><i class="story-noah-shutter-bottom"></i></div><div class="story-noah-residue" aria-hidden="true"><span class="noah-residue-kagura"></span><span class="noah-residue-tsukuyomi"></span><span class="noah-residue-orochi"></span></div><div class="story-topbar"><span class="story-chapter-label">'+node.chapter+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-stage story-stage-'+portraitMode+'"><div class="story-portrait-wrap story-portrait-wrap-'+portraitMode+'">'+portraitMarkup+'</div><div class="story-dialog-card '+(important?'story-dialog-emphasis':'')+'"><div class="story-speaker">'+storySpeakerName(speaker)+'</div><div class="story-dialog-text" aria-live="polite"></div><div class="story-dialog-footer"><span class="story-page-count">'+(storyLineIndex+1)+' / '+lines.length+'</span><button type="button" class="story-primary-button" data-story-action="next-line">全文表示</button></div></div></div></div>';
+    layer.innerHTML='<div class="story-shell story-cinematic story-dialogue-screen" data-story-fx="'+theme+'"'+noahFinaleStageAttr+'><img class="story-background" decoding="async" src="'+storyGetBackground(node)+'" alt="">'+(node.backgroundOverlay?'<img class="story-background-overlay" decoding="async" src="'+node.backgroundOverlay+'" alt="" aria-hidden="true">':'')+'<div class="story-fx-overlay" aria-hidden="true"></div><div class="story-noah-final-light" aria-hidden="true"></div><div class="story-noah-wake-shutters" aria-hidden="true"><i class="story-noah-shutter-top"></i><i class="story-noah-shutter-bottom"></i></div><div class="story-noah-residue" aria-hidden="true"><span class="noah-residue-kagura"></span><span class="noah-residue-tsukuyomi"></span><span class="noah-residue-orochi"></span></div><div class="story-topbar"><span class="story-chapter-label">'+node.chapter+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-stage story-stage-'+portraitMode+'"><div class="story-portrait-wrap story-portrait-wrap-'+portraitMode+'">'+portraitMarkup+'</div><div class="story-dialog-card '+(important?'story-dialog-emphasis':'')+'"><div class="story-speaker">'+storySpeakerName(speaker)+'</div><div class="story-dialog-text" aria-live="polite"></div><div class="story-dialog-footer"><span class="story-page-count">'+(storyLineIndex+1)+' / '+lines.length+'</span><button type="button" class="story-primary-button" data-story-action="next-line">全文表示</button></div></div></div></div>';
     storyStartTypewriter(line.text||'');
   }
   function storyAdvanceLine(){storyCancelTypewriter();var node=storyCurrentSteps()[storyCursor],lines=storyDialogueLinesForNode(node);if(!node||node.type==='battle')return;if(storyLineIndex<lines.length-1){storyLineIndex++;if(storyRouteId==='noah_past'&&lines[storyLineIndex]&&lines[storyLineIndex].bgmCue){startStoryNoahPastBgm(storyNoahPastBgmForNode(node));}storySave();storyRenderDialogue(node);return;}storyLineIndex=0;if(node.join){var id=node.join;if(storyRecruited.indexOf(id)<0)storyRecruited.push(id);if(storySelectedCompanions.indexOf(id)<0&&storySelectedCompanions.length<3)storySelectedCompanions.push(id);storyPhase='join';storySave();storyShowJoin(id);}else if(node.type==='ending'){storyCleared=true;storySave();storyShowEnding();}else{storyCursor++;storyPhase='node';storySave();storyShowCurrentNode();}}
-  function storyShowJoin(id){storyCancelTypewriter();storyPlayCue('join',storyRouteId+':'+storyCursor+':join');var layer=storyEnsureLayer(),c=CH[id],hero=CH[storyRouteInfo().hero],currentNode=storyCurrentSteps()[storyCursor],joinBackground=storyGetBackground(currentNode);layer.hidden=false;layer.innerHTML='<div class="story-shell story-cinematic story-join-screen" data-story-fx="join"><img class="story-background" src="'+joinBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">仲間加入</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-join-body"><div class="story-join-card"><img src="'+storySpeakerArt(id)+'" alt="'+c.name+'"><h2>'+c.name+' が仲間になった！</h2><p>'+c.name+'が'+hero.name+'たちと行動を共にすることになった。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="after-join">次へ進む</button></div></div></div></div>';}
+  function storyShowJoin(id){storyCancelTypewriter();storyPlayCue('join',storyRouteId+':'+storyCursor+':join');var layer=storyEnsureLayer(),c=CH[id],hero=CH[storyRouteInfo().hero],currentNode=storyCurrentSteps()[storyCursor],joinBackground=storyGetBackground(currentNode);layer.hidden=false;layer.innerHTML='<div class="story-shell story-cinematic story-join-screen" data-story-fx="join"><img class="story-background" decoding="async" src="'+joinBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">仲間加入</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-join-body"><div class="story-join-card"><img src="'+storySpeakerArt(id)+'" alt="'+c.name+'"><h2>'+c.name+' が仲間になった！</h2><p>'+c.name+'が'+hero.name+'たちと行動を共にすることになった。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="after-join">次へ進む</button></div></div></div></div>';}
   function storyIsNoahPastBattleNode(node){
     return storyRouteId==='noah_past'&&!!node&&node.type==='battle'&&node.opponent==='noah';
   }
@@ -14984,7 +14996,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
       var member=CH[id],name=member?member.name:id,orderIndex=order.indexOf(id),number=orderIndex>=0?orderIndex+1:null;
       return '<button type="button" class="story-order-card'+(number?' is-numbered':'')+(noahPastCarryLocked?' carry-locked':'')+'" data-story-action="toggle-battle-order" data-character="'+id+'" aria-pressed="'+(number?'true':'false')+'"'+(noahPastCarryLocked?' disabled':'')+'>'+
         '<span class="story-order-number">'+(number||'—')+'</span>'+ 
-        '<img src="'+storySpeakerArt(id)+'" alt="">'+
+        '<img decoding="async" src="'+storySpeakerArt(id)+'" alt="">'+
         '<span class="story-order-name">'+name+'</span>'+ 
         '<small class="story-order-hint">'+(number?number+'番目・タップで解除':'タップして順番を指定')+'</small>'+ 
       '</button>';
@@ -14996,7 +15008,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var startButton='<button type="button" class="story-primary-button" data-story-action="start-battle" '+(complete?'':'disabled')+'>この順番で戦闘開始</button>';
     var resetButton=noahPastCarryLocked?'':'<button type="button" class="story-small-button" data-story-action="reset-battle-order" '+(order.length?'':'disabled')+'>順番をリセット</button>';
     var editNoahButton=isNoah?'<button type="button" class="story-small-button story-noah-edit-button" data-story-action="edit-noah-team">キャラクター選択へ戻る</button>':'';
-    layer.innerHTML='<div class="story-shell story-cinematic story-battle-screen" data-story-fx="finale"><img class="story-background" src="'+storyGetBackground(node)+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+(isNoah?'ノアとの決戦':node.chapter)+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-battle-layout"><div class="story-opponent-card"><img src="'+enemyArt+'" alt="'+enemy.name+'"><strong>'+enemy.name+'</strong><small>'+node.location+'</small>'+(enemyNote?'<small>'+enemyNote+'</small>':'')+'</div><div class="story-battle-info"><h3>出撃順を決める</h3><p>'+lead+'</p><div class="story-order-progress">出撃順の指定：<strong>'+progress+'</strong></div><div class="story-order-grid">'+partyHtml+'</div><div class="story-engine-note">'+(storyIsNoahPastBattleNode(node)?'順番の指定は今回の一度だけです。以後の戦闘ではこの並びを変えず、戦闘後の残りHPをそのキャラ本人に保存します。':'キャラクターを出撃させたい順番にタップ。番号付きのキャラクターをもう一度タップすると、その指定を取り消せます。全員の順番が決まると戦闘を開始できます。')+'</div><div class="story-button-row">'+editNoahButton+resetButton+startButton+'</div></div></div></div>';
+    layer.innerHTML='<div class="story-shell story-cinematic story-battle-screen" data-story-fx="finale"><img class="story-background" decoding="async" src="'+storyGetBackground(node)+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+(isNoah?'ノアとの決戦':node.chapter)+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-battle-layout"><div class="story-opponent-card"><img src="'+enemyArt+'" alt="'+enemy.name+'"><strong>'+enemy.name+'</strong><small>'+node.location+'</small>'+(enemyNote?'<small>'+enemyNote+'</small>':'')+'</div><div class="story-battle-info"><h3>出撃順を決める</h3><p>'+lead+'</p><div class="story-order-progress">出撃順の指定：<strong>'+progress+'</strong></div><div class="story-order-grid">'+partyHtml+'</div><div class="story-engine-note">'+(storyIsNoahPastBattleNode(node)?'順番の指定は今回の一度だけです。以後の戦闘ではこの並びを変えず、戦闘後の残りHPをそのキャラ本人に保存します。':'キャラクターを出撃させたい順番にタップ。番号付きのキャラクターをもう一度タップすると、その指定を取り消せます。全員の順番が決まると戦闘を開始できます。')+'</div><div class="story-button-row">'+editNoahButton+resetButton+startButton+'</div></div></div></div>';
     storySave();
   }
   function storyAdvanceFighter(reason){
@@ -15196,7 +15208,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var resultButtons=playerWon?'<button type="button" class="story-primary-button" data-story-action="after-win">次の場面へ</button>':'<button type="button" class="story-primary-button" data-story-action="retry">もう一度挑戦</button>'+noahEditButton+'<button type="button" class="story-small-button" data-story-action="menu">物語メニューへ</button>';
     if(noahPastNode&&node.repeatOnVictory&&playerWon){resultTitle='時間逆行！';resultText='ノアは自分の時間だけを巻き戻し、体力を回復した。三英雄のHPと出撃順はそのまま保存されている。回復の会話の後、同じ順番で次の戦いが始まる。';resultButtons='<button type="button" class="story-primary-button" data-story-action="repeat-battle">回復の会話へ</button>';}
     if(noahPastNode&&node.advanceOnDefeat&&playerHp<=0){resultTitle='三英雄、力尽きる';resultText=drawn?'最後の時間逆行の中で、三英雄はノアと同時に力尽きた。三人は最後の魔力を振り絞り、装置ごとノアを止める決意をする。':'時間逆行を繰り返すノアに対し、三英雄の力はついに尽きた。三人は最後の魔力を振り絞り、装置ごとノアを止める決意をする。';resultButtons='<button type="button" class="story-primary-button" data-story-action="after-defeat">次の場面へ</button>';}
-    layer.innerHTML='<div class="story-shell story-cinematic story-result-screen" data-story-fx="finale"><img class="story-background" src="'+resultBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+(node.chapter||'STORY BATTLE')+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-result-body"><div class="story-result-card"><h2>'+resultTitle+'</h2><p>'+resultText+'</p><div class="story-button-row">'+resultButtons+'</div></div></div></div>';
+    layer.innerHTML='<div class="story-shell story-cinematic story-result-screen" data-story-fx="finale"><img class="story-background" decoding="async" src="'+resultBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+(node.chapter||'STORY BATTLE')+'</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-result-body"><div class="story-result-card"><h2>'+resultTitle+'</h2><p>'+resultText+'</p><div class="story-button-row">'+resultButtons+'</div></div></div></div>';
   }
   function storyShowEnding(){
     storyCancelTypewriter();
@@ -15234,7 +15246,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
       return;
     }
     if(storyRouteId==='noah_past'){
-      layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">ノア過去編 • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt('noah')+'" alt="ノア"><h2>ノア過去編クリア</h2><p>ノアと三英雄が歩んだ過去。そして、現在のアストラへ続く長い時間の始まり。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
+      layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" decoding="async" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">ノア過去編 • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt('noah')+'" alt="ノア"><h2>ノア過去編クリア</h2><p>ノアと三英雄が歩んだ過去。そして、現在のアストラへ続く長い時間の始まり。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
       return;
     }
     if(storyRouteId==='noah_after'){
@@ -15277,10 +15289,10 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
       }
       return;
     }
-    if(storyRouteId==='prequel'){layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">前日譚 • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt('mika')+'" alt="ミカ"><h2>前日譚クリア！</h2><p>日常に現れた小さな違和感は、やがて三つの物語へとつながっていく。それぞれの場所で始まる冒険を選ぼう。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
+    if(storyRouteId==='prequel'){layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" decoding="async" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">前日譚 • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt('mika')+'" alt="ミカ"><h2>前日譚クリア！</h2><p>日常に現れた小さな違和感は、やがて三つの物語へとつながっていく。それぞれの場所で始まる冒険を選ぼう。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
       return;
     }
-    layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+meta.title.toUpperCase()+' • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt(meta.hero)+'" alt="'+hero.name+'"><h2>'+meta.title+' クリア！</h2><p>三英雄の記憶を受け取り、'+hero.name+'たちは次の真実へ歩き出す。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
+    layer.innerHTML='<div class="story-shell story-cinematic story-ending-screen" data-story-fx="epilogue"><img class="story-background" decoding="async" src="'+endingBackground+'" alt=""><div class="story-fx-overlay" aria-hidden="true"></div><div class="story-topbar"><span class="story-chapter-label">'+meta.title.toUpperCase()+' • CLEAR</span><button type="button" class="story-menu-button" data-story-action="menu">メニュー</button></div><div class="story-ending-body"><div class="story-ending-card"><img src="'+storySpeakerArt(meta.hero)+'" alt="'+hero.name+'"><h2>'+meta.title+' クリア！</h2><p>三英雄の記憶を受け取り、'+hero.name+'たちは次の真実へ歩き出す。</p><div class="story-button-row"><button type="button" class="story-primary-button" data-story-action="end-route">ルート選択へ戻る</button></div></div></div></div>';
   }
   function storyReturnToRouteSelect(){storyCancelTypewriter();storyEndingBgmLocked=false;stopAllStoryBgmTracks();storyMusicContextActive=false;storyBattleActive=false;storyBattleResultShown=false;storyBattleTeam=[];storyBattleFighterIndex=0;storyBattleFallen=[];storyNoahPastCarryState=null;storyNoahPastBattleState=null;storyPendingBattleOrder=[];storyPendingBattleRoster=[];over=false;invalidateMatchWork();hideVictory();pending=null;busy=false;gameStarted=false;score={O:0,D:0,X:0};storySave();if(storyLayer)storyLayer.hidden=true;storyTestMode=false;goToTitle();if(storyAoiStatsOriginal){Object.assign(HP_BATTLE_CHARACTER_STATS.aoi,storyAoiStatsOriginal);storyAoiStatsOriginal=null;}if(storyOriginalSettings){var saved=storyOriginalSettings;Object.keys(saved.cfg||{}).forEach(function(k){cfg[k]=saved.cfg[k]==='infinity'?Infinity:saved.cfg[k];});hpBattleMode=!!saved.hpBattleMode;hpState.active=false;hpRefreshHud();humanMark=saved.humanMark||'O';first=saved.first||'O';firstChoice=saved.firstChoice||first;humanChar=saved.humanChar||'mika';chars.O=saved.chars&&saved.chars.O?saved.chars.O:'mika';chars.X=saved.chars&&saved.chars.X?saved.chars.X:'luna';}openPopup('matchMenuModal');setMatchMenuScreen('story');storyRenderRoutePane();if(typeof historyRefreshRouteCard==='function')historyRefreshRouteCard();startNormalBgm();}
   function storyResume(routeId){storyTestMode=false;var data=storySafeLoad(routeId);if(!data)return;stopAllStoryBgmTracks();storyMusicContextActive=true;storyLastCueToken='';storyRouteId=routeId||data.route||'mika';storySetStateFromSave(data);storyEndingBgmLocked=(storyRouteId==='final'&&Number(storyFinalState&&storyFinalState.noahRound)>=4);storyBattleActive=false;storyBattleResultShown=false;var node=storyCurrentSteps()[storyCursor];if(storyPhase==='join'&&node&&node.join&&storyRecruited.indexOf(node.join)>=0){storyShowJoin(node.join);return;}storyShowCurrentNode();}
@@ -15357,7 +15369,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     layer.dataset.historyBg=page.bg;
     layer.dataset.historyPage=String(pageIndex+1);
     layer.innerHTML='<div class="history-first-war-shell history-page-enter">'+
-      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" src="'+page.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
+      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" decoding="async" src="'+page.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
       '<header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header>'+
       '<div class="history-first-war-visual"><section class="history-first-war-narration history-narration-enter"><div class="history-first-war-chapter">'+page.chapter+'</div><h2>'+page.title+'</h2><p class="history-first-war-body" aria-live="polite"></p><div class="history-first-war-footer"><span>PAGE '+String(pageIndex+1).padStart(2,'0')+' / '+HISTORY_FIRST_WAR_PAGES.length+'</span><div class="history-first-war-progress"><i style="width:'+(((pageIndex+1)/HISTORY_FIRST_WAR_PAGES.length)*100)+'%"></i></div></div></section></div>'+
       '<footer class="history-first-war-controls"><button type="button" data-history-prev '+(pageIndex===0?'disabled':'')+'>前のページ</button><button type="button" class="history-first-war-next" data-history-next>全文表示</button></footer></div>';
@@ -15371,7 +15383,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finalPage=HISTORY_FIRST_WAR_PAGES[HISTORY_FIRST_WAR_PAGES.length-1];
     layer.dataset.historyBg=finalPage.bg;layer.dataset.historyPage='18';
     layer.innerHTML='<div class="history-first-war-shell history-first-war-complete history-page-enter">'+
-      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" src="'+finalPage.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
+      '<div class="history-first-war-bg-layer" aria-hidden="true"><img class="history-first-war-artwork" decoding="async" src="'+finalPage.image+'" alt=""><div class="history-first-war-bg-shade"></div><div class="history-first-war-magic-glow"></div></div>'+
       '<header class="history-first-war-topbar"><div><div class="history-first-war-kicker">THE WORLD OF MAGIC • HISTORY ARCHIVE</div><div class="history-first-war-heading">歴史編：初代◯✕戦争</div></div><button type="button" class="history-first-war-exit" data-history-exit>ストーリー選択へ</button></header>'+
       '<div class="history-complete-body history-narration-enter"><div class="history-complete-emblem">◯ <span>✦</span> ✕</div><div class="history-first-war-chapter">HISTORY COMPLETE</div><h2>初代◯✕戦争の記録を読み終えた</h2><p>戦争は終わり、和平が結ばれた。けれども、すべてのわだかまりが消えたわけではなかった。<br>この歴史は、次の時代へと受け継がれていく。</p><div class="history-complete-actions"><button type="button" data-history-replay>もう一度読む</button><button type="button" class="history-first-war-next" data-history-exit>ストーリー選択へ戻る</button></div></div></div>';
   }
@@ -15825,7 +15837,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   function add(o){P.push(Object.assign({t0:performance.now(),life:800,vx:0,vy:0,g:0,sz:16},o));fxKick();}
   function fxKick(){
-    var st=document.getElementById('stage'),d=Math.min(2,window.devicePixelRatio||1);
+    var st=document.getElementById('stage'),d=maruCanvasDpr();
     if(fxc.width!==Math.round(st.clientWidth*d)){fxc.width=Math.round(st.clientWidth*d);fxc.height=Math.round(st.clientHeight*d);}
     if(!fxRun){fxRun=true;requestAnimationFrame(fxFrame);}
   }
@@ -15937,7 +15949,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     fcx.restore();return true;
   }
   function fxFrame(now){
-    var d=Math.min(2,window.devicePixelRatio||1);fcx.setTransform(d,0,0,d,0,0);fcx.clearRect(0,0,fxc.width,fxc.height);
+    var d=maruCanvasDpr();fcx.setTransform(d,0,0,d,0,0);fcx.clearRect(0,0,fxc.width,fxc.height);
     if(TR)drawTrace(now);
     P=P.filter(drawP);
     if(TR||P.length)requestAnimationFrame(fxFrame);else fxRun=false;
