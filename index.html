@@ -625,7 +625,7 @@ button:focus-visible{outline:3px solid #e45b9d;outline-offset:3px}
 </style>
 
 <meta name="theme-color" content="#172554">
-<meta name="x-ui-build" content="2026-12-03-kagura-grid-restore-after-expiry-v245a">
+<meta name="x-ui-build" content="2026-12-13-ios-lazy-media-1">
 <meta name="application-name" content="マルバツバトル">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4877,18 +4877,18 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
 <div id="battleIntroRoot" aria-hidden="true">
   <section id="battleIntroStage" aria-label="バトル開始演出">
     <div class="battle-intro-panel" id="battleIntroBluePanel">
-      <div class="battle-intro-bg-clip"><img src="assets/illustration/blue_panel.webp" alt=""></div>
+      <div class="battle-intro-bg-clip"><img src="assets/illustration/blue_panel.webp" alt="" loading="lazy" decoding="async"></div>
       <img class="battle-intro-character" id="battleIntroLeftCharacter" alt="">
     </div>
     <div class="battle-intro-panel" id="battleIntroRedPanel">
-      <div class="battle-intro-bg-clip"><img src="assets/illustration/red_panel.webp" alt=""></div>
+      <div class="battle-intro-bg-clip"><img src="assets/illustration/red_panel.webp" alt="" loading="lazy" decoding="async"></div>
       <img class="battle-intro-character" id="battleIntroRightCharacter" alt="">
     </div>
     <div id="battleIntroCenterBlend"></div>
     <canvas id="battleIntroCanvas"></canvas>
     <div id="battleIntroLogoLayer">
-      <img id="battleIntroVsLogo" class="battle-intro-logo" src="assets/illustration/vs_logo.webp" alt="VS">
-      <img id="battleIntroStartLogo" class="battle-intro-logo" src="assets/illustration/battle_start.webp" alt="BATTLE START!!">
+      <img id="battleIntroVsLogo" class="battle-intro-logo" src="assets/illustration/vs_logo.webp" alt="VS" loading="lazy" decoding="async">
+      <img id="battleIntroStartLogo" class="battle-intro-logo" src="assets/illustration/battle_start.webp" alt="BATTLE START!!" loading="lazy" decoding="async">
     </div>
     <div id="battleIntroSlash"></div>
     <div id="battleIntroFlash"></div>
@@ -5154,43 +5154,43 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
             <button type="button" data-history-continue hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="prequel">
-            <img src="assets/illustration/profile_mika.webp" alt="前日譚">
+            <img src="assets/illustration/profile_mika.webp" alt="前日譚" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>前日譚：日常の向こうに</strong><span>12人それぞれの日常に広がる小さな異変</span><small data-story-status="prequel">プレイ可能</small></div>
             <button type="button" data-story-start="prequel">最初から</button>
             <button type="button" data-story-continue="prequel" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="mika">
-            <img src="assets/illustration/profile_mika.webp" alt="ミカ">
+            <img src="assets/illustration/profile_mika.webp" alt="ミカ" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>ミカルート</strong><span>生命循環機構と桜花の巫女</span><small data-story-status="mika">プレイ可能</small></div>
             <button type="button" data-story-start="mika">最初から</button>
             <button type="button" data-story-continue="mika" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="luna">
-            <img src="assets/illustration/profile_luna.webp" alt="ルナ">
+            <img src="assets/illustration/profile_luna.webp" alt="ルナ" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>ルナルート</strong><span>月影と時空の記憶</span><small data-story-status="luna">プレイ可能</small></div>
             <button type="button" data-story-start="luna">最初から</button>
             <button type="button" data-story-continue="luna" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="haru">
-            <img src="assets/illustration/profile_haru.webp" alt="ハル">
+            <img src="assets/illustration/profile_haru.webp" alt="ハル" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>ハルルート</strong><span>竜化の力と古代の龍神</span><small data-story-status="haru">プレイ可能</small></div>
             <button type="button" data-story-start="haru">最初から</button>
             <button type="button" data-story-continue="haru" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="final" hidden>
-            <img src="assets/illustration/story_portrait_noah.webp" alt="アストラの真実">
+            <img src="assets/illustration/story_portrait_noah.webp" alt="アストラの真実" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>最終ルート：アストラの真実</strong><span>三つの道が交わる最終決戦</span><small data-story-status="final">三ルートクリアで解放</small></div>
             <button type="button" data-story-start="final">最初から</button>
             <button type="button" data-story-continue="final" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="noah_past">
-            <img src="assets/illustration/noah_child.webp" alt="ノア過去編">
+            <img src="assets/illustration/noah_child.webp" alt="ノア過去編" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>ノア過去編：失われた時間</strong><span>ノアと3英雄、魔法戦争の真実</span><small data-story-status="noah_past">プレイ可能</small></div>
             <button type="button" data-story-start="noah_past">最初から</button>
             <button type="button" data-story-continue="noah_past" hidden>続きから</button>
           </article>
           <article class="story-route-card story-route-ready" data-story-route-card="noah_after" hidden>
-            <img src="assets/illustration/noah_after_normal.webp" alt="アナザーストーリー：ノア">
+            <img src="assets/illustration/noah_after_normal.webp" alt="アナザーストーリー：ノア" loading="lazy" decoding="async">
             <div class="story-route-copy"><strong>アナザーストーリー：ノア</strong><span>敗北のその後、新しい時間を歩き始める物語</span><small data-story-status="noah_after">プレイ可能</small></div>
             <button type="button" data-story-start="noah_after">章を選択</button>
             <button type="button" data-story-continue="noah_after" hidden>続きから</button>
@@ -5457,6 +5457,16 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     applySoundLevels();
   }
   bindSoundSliders();
+  // iOS-friendly lazy audio: disable preload before assigning each media URL.
+  // Playback still loads the requested file, but unused voices/SFX/BGM do not
+  // download metadata during initial page startup.
+  function createLazyAudio(src){
+    var audio=document.createElement('audio');
+    audio.preload='none';
+    audio.setAttribute('preload','none');
+    if(src)audio.src=src;
+    return audio;
+  }
   // HP-battle chant cut-in voices: one user-approved recording per character.
   // These are separate from normal special-move voices and intentionally layer
   // over the existing metallic skillCutin sting (which remains unchanged).
@@ -5472,7 +5482,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     noah:1149,tsukuyomi:1228,orochi:1071,kagura:1306};
   var hpChantVoiceBank=Object.create(null),hpChantVoiceAudios=[];
   Object.keys(HP_CHANT_VOICE_FILES).forEach(function(id){
-    var voice=new Audio('assets/audio/'+HP_CHANT_VOICE_FILES[id]);voice.preload='metadata';voice.volume=1.0;
+    var voice=createLazyAudio('assets/audio/'+HP_CHANT_VOICE_FILES[id]);voice.preload='none';voice.volume=1.0;
     hpChantVoiceBank[id]=voice;hpChantVoiceAudios.push(voice);
   });
   function playHpChantVoice(characterId){
@@ -5490,24 +5500,24 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     var source=HP_CHANT_VOICE_DURATIONS_MS[characterId]||0;
     return Math.max(1700,Math.max(actual,source)+220);
   }
-  var soraVictoryVoice=new Audio('assets/audio/asset_047.mp3');soraVictoryVoice.preload='metadata';soraVictoryVoice.volume=1.0;
+  var soraVictoryVoice=createLazyAudio('assets/audio/asset_047.mp3');soraVictoryVoice.preload='none';soraVictoryVoice.volume=1.0;
   // User-provided Chronoa voice clips: skill cut-in and victory.
-  var chronoaSkillVoice=new Audio('assets/audio/chronoa_skill_voice.mp3');chronoaSkillVoice.preload='metadata';chronoaSkillVoice.volume=1.0;
-  var chronoaVictoryVoice=new Audio('assets/audio/chronoa_victory_voice.mp3');chronoaVictoryVoice.preload='metadata';chronoaVictoryVoice.volume=1.0;
+  var chronoaSkillVoice=createLazyAudio('assets/audio/chronoa_skill_voice.mp3');chronoaSkillVoice.preload='none';chronoaSkillVoice.volume=1.0;
+  var chronoaVictoryVoice=createLazyAudio('assets/audio/chronoa_victory_voice.mp3');chronoaVictoryVoice.preload='none';chronoaVictoryVoice.volume=1.0;
   // Rayna: user-provided cut-in and victory voice clips.
-  var raynaSkillVoice=new Audio('assets/audio/rayna_skill_voice.mp3');raynaSkillVoice.preload='metadata';raynaSkillVoice.volume=.82;
-  var raynaVictoryVoice=new Audio('assets/audio/rayna_victory_voice.mp3');raynaVictoryVoice.preload='metadata';raynaVictoryVoice.volume=.82;
+  var raynaSkillVoice=createLazyAudio('assets/audio/rayna_skill_voice.mp3');raynaSkillVoice.preload='none';raynaSkillVoice.volume=.82;
+  var raynaVictoryVoice=createLazyAudio('assets/audio/rayna_victory_voice.mp3');raynaVictoryVoice.preload='none';raynaVictoryVoice.volume=.82;
   // Elysia: user-provided cut-in line and victory line.
-  var elysiaSkillVoice=new Audio('assets/audio/elysia_skill_voice.mp3');elysiaSkillVoice.preload='metadata';elysiaSkillVoice.volume=1.0;
-  var elysiaVictoryVoice=new Audio('assets/audio/elysia_victory_voice.mp3');elysiaVictoryVoice.preload='metadata';elysiaVictoryVoice.volume=1.0;
+  var elysiaSkillVoice=createLazyAudio('assets/audio/elysia_skill_voice.mp3');elysiaSkillVoice.preload='none';elysiaSkillVoice.volume=1.0;
+  var elysiaVictoryVoice=createLazyAudio('assets/audio/elysia_victory_voice.mp3');elysiaVictoryVoice.preload='none';elysiaVictoryVoice.volume=1.0;
   // Melty: user-provided victory line and special-move cut-in laugh.
-  var meltyVictoryVoice=new Audio('assets/audio/melty_victory_voice.mp3');meltyVictoryVoice.preload='metadata';meltyVictoryVoice.volume=1.0;
-  var meltySkillVoice=new Audio('assets/audio/melty_skill_voice.mp3');meltySkillVoice.preload='metadata';meltySkillVoice.volume=1.0;
+  var meltyVictoryVoice=createLazyAudio('assets/audio/melty_victory_voice.mp3');meltyVictoryVoice.preload='none';meltyVictoryVoice.volume=1.0;
+  var meltySkillVoice=createLazyAudio('assets/audio/melty_skill_voice.mp3');meltySkillVoice.preload='none';meltySkillVoice.volume=1.0;
   // Kumari and Neri: user-provided special cut-in and victory voice clips.
-  var kumariSkillVoice=new Audio('assets/audio/kumari_skill_voice.mp3');kumariSkillVoice.preload='metadata';kumariSkillVoice.volume=1.0;
-  var kumariVictoryVoice=new Audio('assets/audio/kumari_victory_voice.mp3');kumariVictoryVoice.preload='metadata';kumariVictoryVoice.volume=1.0;
-  var neriSkillVoice=new Audio('assets/audio/neri_skill_voice.mp3');neriSkillVoice.preload='metadata';neriSkillVoice.volume=1.0;
-  var neriVictoryVoice=new Audio('assets/audio/neri_victory_voice.mp3');neriVictoryVoice.preload='metadata';neriVictoryVoice.volume=1.0;
+  var kumariSkillVoice=createLazyAudio('assets/audio/kumari_skill_voice.mp3');kumariSkillVoice.preload='none';kumariSkillVoice.volume=1.0;
+  var kumariVictoryVoice=createLazyAudio('assets/audio/kumari_victory_voice.mp3');kumariVictoryVoice.preload='none';kumariVictoryVoice.volume=1.0;
+  var neriSkillVoice=createLazyAudio('assets/audio/neri_skill_voice.mp3');neriSkillVoice.preload='none';neriSkillVoice.volume=1.0;
+  var neriVictoryVoice=createLazyAudio('assets/audio/neri_victory_voice.mp3');neriVictoryVoice.preload='none';neriVictoryVoice.volume=1.0;
   // Dedicated user-provided voices for the four ancient heroes.
   // 'skill' is played with the special-move cut-in; 'victory' with the win scene.
   var FOUR_HERO_TEMP_VOICE_FILES={
@@ -5520,7 +5530,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
   Object.keys(FOUR_HERO_TEMP_VOICE_FILES).forEach(function(id){
     fourHeroTempVoiceBank[id]={};
     ['skill','victory'].forEach(function(kind){
-      var audio=new Audio('assets/audio/'+FOUR_HERO_TEMP_VOICE_FILES[id][kind]);audio.preload='metadata';audio.volume=1.0;
+      var audio=createLazyAudio('assets/audio/'+FOUR_HERO_TEMP_VOICE_FILES[id][kind]);audio.preload='none';audio.volume=1.0;
       fourHeroTempVoiceBank[id][kind]=audio;fourHeroTempVoiceAudios.push(audio);
     });
   });
@@ -5614,7 +5624,7 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     var video=document.createElement('video');
     video.className=className||'';video.setAttribute('aria-label',alt||'グラトニースライム');
     video.src=IMG.neriSlime;video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;
-    video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='metadata';
+    video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='none';
     var play=video.play();if(play&&typeof play.catch==='function')play.catch(function(){});
     return video;
   }
@@ -5701,7 +5711,7 @@ const canvas=document.getElementById('battleIntroCanvas');
 const ctx=canvas.getContext('2d',{alpha:true});
 const impactSource='assets/audio/sfx_vs_impact.mp3';
 const impactVoices=Array.from({length:3},()=>{
- const a=new Audio(impactSource);a.preload='metadata';a.volume=.9;return a;
+ const a=createLazyAudio(impactSource);a.preload='none';a.volume=.9;return a;
 });
 let soundUnlocked=false, voiceCursor=0, fired={collision:false,vs:false,battleStart:false}, doneCallback=null;
 function unlockSound(){
@@ -6569,8 +6579,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     victoryHideT=matchTimeout(hideVictory,4200);
   }
   document.getElementById('victory').addEventListener('click',hideVictory);
-  var welzaPlaceVoice = new Audio('assets/audio/sfx_welza_place_boost.mp3');
-  welzaPlaceVoice.preload='metadata'; welzaPlaceVoice.volume=1.0;
+  var welzaPlaceVoice = createLazyAudio('assets/audio/sfx_welza_place_boost.mp3');
+  welzaPlaceVoice.preload='none'; welzaPlaceVoice.volume=1.0;
   // Boost Welza's placement voice above the normal HTMLAudio volume ceiling.
   var welzaPlaceBoostCtx=null,welzaPlaceBoostGain=null,welzaPlaceBoostReady=false;
   function prepareWelzaPlaceBoost(){
@@ -6588,52 +6598,52 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     }catch(e){welzaPlaceBoostCtx=null;welzaPlaceBoostGain=null;}
   }
   function playWelzaPlaceVoice(){if(!soundEnabled)return;duckBgmForWelza(1200);try{prepareWelzaPlaceBoost();if(welzaPlaceBoostCtx&&welzaPlaceBoostCtx.state==='suspended')welzaPlaceBoostCtx.resume().catch(function(){});welzaPlaceVoice.pause();welzaPlaceVoice.currentTime=0;welzaPlaceVoice.volume=1.0;var q=welzaPlaceVoice.play();if(q&&q.catch)q.catch(function(){});}catch(e){}}
-  var mikaSkillVoice = new Audio('assets/audio/asset_052.mp3');
-  var mikaSkillSfx = new Audio('assets/audio/asset_053.mp3');
-  var lunaSkillVoice = new Audio('assets/audio/asset_054.mp3');
-  var lunaSkillSfx = new Audio('assets/audio/asset_055.mp3');
-  var haruSkillVoice = new Audio('assets/audio/asset_056.mp3');
-  var haruSkillSfx = new Audio('assets/audio/asset_057.mp3');
-  var haruVictoryVoice = new Audio('assets/audio/asset_058.mp3');
-  var mikaVictoryVoice = new Audio('assets/audio/asset_059.mp3');
+  var mikaSkillVoice = createLazyAudio('assets/audio/asset_052.mp3');
+  var mikaSkillSfx = createLazyAudio('assets/audio/asset_053.mp3');
+  var lunaSkillVoice = createLazyAudio('assets/audio/asset_054.mp3');
+  var lunaSkillSfx = createLazyAudio('assets/audio/asset_055.mp3');
+  var haruSkillVoice = createLazyAudio('assets/audio/asset_056.mp3');
+  var haruSkillSfx = createLazyAudio('assets/audio/asset_057.mp3');
+  var haruVictoryVoice = createLazyAudio('assets/audio/asset_058.mp3');
+  var mikaVictoryVoice = createLazyAudio('assets/audio/asset_059.mp3');
   // Welza's victory laugh: 「オーッホッホッホッホ」 (user supplied)
-  var welzaVictoryVoice = new Audio('assets/audio/asset_060.mp3');
-  var welzaSkillVoice = new Audio('assets/audio/asset_061.mp3');
+  var welzaVictoryVoice = createLazyAudio('assets/audio/asset_060.mp3');
+  var welzaSkillVoice = createLazyAudio('assets/audio/asset_061.mp3');
   // User-provided black-hole magic sound, trimmed to match the 2.17s magic animation.
-  var welzaBlackholeMagicAudio = new Audio('assets/audio/asset_062.mp3');
-  welzaBlackholeMagicAudio.preload='metadata';welzaBlackholeMagicAudio.volume=1.0;
-  welzaSkillVoice.preload='metadata';
+  var welzaBlackholeMagicAudio = createLazyAudio('assets/audio/asset_062.mp3');
+  welzaBlackholeMagicAudio.preload='none';welzaBlackholeMagicAudio.volume=1.0;
+  welzaSkillVoice.preload='none';
   welzaSkillVoice.volume=1.0;
-  welzaVictoryVoice.preload='metadata';
+  welzaVictoryVoice.preload='none';
 
   welzaVictoryVoice.volume=1.0;
   // BGM volume remains unchanged during all Welza voices and effects.
   var welzaBgmDuckTimer=null;
   function duckBgmForWelza(ms){}
 
-  var lunaVictoryVoice = new Audio('assets/audio/asset_063.mp3');
-  var drawVoice = new Audio('assets/audio/draw_voice.mp3');
-  drawVoice.preload='metadata';drawVoice.volume=1.0;
-  var koVoice = new Audio('assets/audio/ko_voice.mp3');
-  koVoice.preload='metadata';koVoice.volume=1.0;
+  var lunaVictoryVoice = createLazyAudio('assets/audio/asset_063.mp3');
+  var drawVoice = createLazyAudio('assets/audio/draw_voice.mp3');
+  drawVoice.preload='none';drawVoice.volume=1.0;
+  var koVoice = createLazyAudio('assets/audio/ko_voice.mp3');
+  koVoice.preload='none';koVoice.volume=1.0;
   // Mika's mark placement sound
-  var mikaPlaceSfx = new Audio('assets/audio/asset_065.mp3');
-  mikaPlaceSfx.preload = 'metadata';
+  var mikaPlaceSfx = createLazyAudio('assets/audio/asset_065.mp3');
+  mikaPlaceSfx.preload = 'none';
   mikaPlaceSfx.volume = 1.0;
   function playMikaPlaceSfx(){
     try{mikaPlaceSfx.pause();mikaPlaceSfx.currentTime=0;var sp=mikaPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
   }
 
   // Luna's mark placement sound
-  var lunaPlaceSfx = new Audio('assets/audio/asset_066.mp3');
-  lunaPlaceSfx.preload = 'metadata';
+  var lunaPlaceSfx = createLazyAudio('assets/audio/asset_066.mp3');
+  lunaPlaceSfx.preload = 'none';
   lunaPlaceSfx.volume = 1.0;
   function playLunaPlaceSfx(){
     try{lunaPlaceSfx.pause();lunaPlaceSfx.currentTime=0;var sp=lunaPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
   }
   // Haru's mark placement sound
-  var haruPlaceSfx = new Audio('assets/audio/asset_067.mp3');
-  haruPlaceSfx.preload = 'metadata';
+  var haruPlaceSfx = createLazyAudio('assets/audio/asset_067.mp3');
+  haruPlaceSfx.preload = 'none';
   haruPlaceSfx.volume = 0.95;
   function playHaruPlaceSfx(){
     try{haruPlaceSfx.pause();haruPlaceSfx.currentTime=0;var sp=haruPlaceSfx.play();if(sp&&sp.catch)sp.catch(function(){});}catch(err){}
@@ -6699,8 +6709,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   var NEW_SFX_VOLUMES={chronoaPlace:.82,chronoaSkill:1.0,chronoaHourglass:1.0,elysiaPlace:1.0,meltyPlace:.92,raynaPlace:1.0,winElysia:.82,winMika:.78,winLuna:.78,winHaru:.78,winAoi:.78,winSora:.78,winWelza:.78,winChronoa:.78,winMeltyLine:.94,raynaGrowl:1.0,raynaBreath:1.0,raynaImpact:.88,raynaDragon:.88,placeThump:.68,winRayna:.74,elysiaJudgement:1.0,menuTap:.95,menuConfirm:1.0,skillCutin:.78};
   var newSfxBank=Object.create(null);
   Object.keys(NEW_SFX_FILES).forEach(function(key){
-    var audio=new Audio('assets/audio/'+NEW_SFX_FILES[key]);
-    audio.preload='metadata';audio.volume=1.0;audio.muted=!soundEnabled;
+    var audio=createLazyAudio('assets/audio/'+NEW_SFX_FILES[key]);
+    audio.preload='none';audio.volume=1.0;audio.muted=!soundEnabled;
     newSfxBank[key]=audio;
   });
   function playNewSfx(key){
@@ -6809,13 +6819,12 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     orochi:{src:'assets/illustration/orochi_combo_fx.webp',glow:'rgba(255,94,24,.98)',alt:'オロチの炎龍ラインエフェクト'},
     noah:{src:'assets/illustration/noah_combo_fx.webp',glow:'rgba(143,190,255,.96)',alt:'ノアの星光ラインエフェクト'}
   };
-  Object.keys(HP_BATTLE_LINE_FX).forEach(function(id){var preload=new Image();preload.src=HP_BATTLE_LINE_FX[id].src;});
+  // HP battle line artwork is requested on demand when that character's line effect runs.
   var CHARACTER_WIN_FX_SFX={
     mika:'winMika',luna:'winLuna',haru:'winHaru',aoi:'winAoi',sora:'winSora',welza:'winWelza',
     chronoa:'winChronoa',rayna:'raynaImpact',elysia:'elysiaJudgement',melty:'winMeltyLine'
   };
-  // Start local PNG downloads during setup so the first winning hit is not delayed by image loading.
-  Object.keys(CHARACTER_WIN_FX).forEach(function(id){var preload=new Image();preload.src=CHARACTER_WIN_FX[id].src;});
+  // Character win-effect artwork is requested on demand when the winning sequence runs.
   function playCharacterWinFxImpactSfx(id){
     if(id==='noah'||id==='tsukuyomi'||id==='orochi'||id==='kagura'){playFourHeroWinFxImpactSfx(id);return;}
     if(id==='neri'){neriBubbleSfx('land');return;}
@@ -6842,8 +6851,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
 
   // Common title/menu/game UI theme. Replaces the former shared normal BGM.
-  var normalBgm = new Audio('assets/audio/bgm_common_world.mp3');
-  normalBgm.loop = true; normalBgm.volume = 0.55; normalBgm.preload = 'metadata';
+  var normalBgm = createLazyAudio('assets/audio/bgm_common_world.mp3');
+  normalBgm.loop = true; normalBgm.volume = 0.55; normalBgm.preload = 'none';
   normalBgm._maruAudioCategory='bgm';
   var normalBgmStarted = false, normalBgmPending = false, battleStarted = false;
   var storyMusicContextActive=false, storyNonBattleBgmActive=null;
@@ -6865,16 +6874,16 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   normalBgm.addEventListener('playing',function(){normalBgmStarted=true;normalBgmPending=false;});
   normalBgm.addEventListener('pause',function(){if(!battleStarted)normalBgmStarted=false;});
-  var battleBgm = new Audio('assets/audio/asset_069.mp3');
+  var battleBgm = createLazyAudio('assets/audio/asset_069.mp3');
   battleBgm.loop = true;
   battleBgm.volume = 0.55;
-  battleBgm.preload = 'metadata';
+  battleBgm.preload = 'none';
   // Final-route Noah boss theme. Kept below the standard BGM base level so
   // the master BGM slider applies an additional safe reduction on mobile.
-  var noahStoryBgm = new Audio('assets/audio/noah_final_bgm.mp3');
+  var noahStoryBgm = createLazyAudio('assets/audio/noah_final_bgm.mp3');
   noahStoryBgm.loop = true;
   noahStoryBgm.volume = 0.35;
-  noahStoryBgm.preload = 'metadata';
+  noahStoryBgm.preload = 'none';
   var noahStoryBgmActive = false;
   // Noah-past boss BGM session spans the first fight, time-reversal scene,
   // repeated fight(s), and final result. It ends when Chapter 8 begins.
@@ -6882,37 +6891,37 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   // Dedicated themes for the Three Heroes. Each theme owns its encounter
   // until that hero is defeated, including KO handoffs and result transitions.
   var heroEncounterBgmTracks = {
-    kagura: new Audio('assets/audio/kagura_bgm.mp3'),
-    tsukuyomi: new Audio('assets/audio/tsukuyomi_bgm.mp3'),
-    orochi: new Audio('assets/audio/orochi_bgm.mp3')
+    kagura: createLazyAudio('assets/audio/kagura_bgm.mp3'),
+    tsukuyomi: createLazyAudio('assets/audio/tsukuyomi_bgm.mp3'),
+    orochi: createLazyAudio('assets/audio/orochi_bgm.mp3')
   };
   Object.keys(heroEncounterBgmTracks).forEach(function(id){
     heroEncounterBgmTracks[id].loop=true;
     heroEncounterBgmTracks[id].volume=0.35;
-    heroEncounterBgmTracks[id].preload='metadata';
+    heroEncounterBgmTracks[id].preload='none';
   });
   var heroEncounterBgmActive = null;
   // Route ambience and route-specific ending themes play outside battles.
   var storyRouteBgmTracks={
-    mika:new Audio('assets/audio/bgm_story_mika.mp3'),
-    luna:new Audio('assets/audio/bgm_story_luna.mp3'),
-    haru:new Audio('assets/audio/bgm_story_haru.mp3'),
-    final:new Audio('assets/audio/bgm_story_final.mp3')
+    mika:createLazyAudio('assets/audio/bgm_story_mika.mp3'),
+    luna:createLazyAudio('assets/audio/bgm_story_luna.mp3'),
+    haru:createLazyAudio('assets/audio/bgm_story_haru.mp3'),
+    final:createLazyAudio('assets/audio/bgm_story_final.mp3')
   };
   var storyEndingBgmTracks={
-    mika:new Audio('assets/audio/bgm_ending_mika.mp3'),
-    luna:new Audio('assets/audio/bgm_ending_luna.mp3'),
-    haru:new Audio('assets/audio/bgm_ending_haru.mp3'),
-    final:new Audio('assets/audio/bgm_ending_final.mp3')
+    mika:createLazyAudio('assets/audio/bgm_ending_mika.mp3'),
+    luna:createLazyAudio('assets/audio/bgm_ending_luna.mp3'),
+    haru:createLazyAudio('assets/audio/bgm_ending_haru.mp3'),
+    final:createLazyAudio('assets/audio/bgm_ending_final.mp3')
   };
-  [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){var track=group[id];track.loop=true;track.volume=0.38;track.preload='metadata';track._maruAudioCategory='bgm';});});
+  [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){var track=group[id];track.loop=true;track.volume=0.38;track.preload='none';track._maruAudioCategory='bgm';});});
   // Three machine guardians in the final route: one unique looping theme per control stage.
   var controlEncounterBgmTracks={
-    1:new Audio('assets/audio/bgm_machine_guardian_1.mp3'),
-    2:new Audio('assets/audio/bgm_machine_guardian_2.mp3'),
-    3:new Audio('assets/audio/bgm_machine_guardian_3.mp3')
+    1:createLazyAudio('assets/audio/bgm_machine_guardian_1.mp3'),
+    2:createLazyAudio('assets/audio/bgm_machine_guardian_2.mp3'),
+    3:createLazyAudio('assets/audio/bgm_machine_guardian_3.mp3')
   };
-  Object.keys(controlEncounterBgmTracks).forEach(function(stage){var track=controlEncounterBgmTracks[stage];track.loop=true;track.volume=0.36;track.preload='metadata';track._maruAudioCategory='bgm';});
+  Object.keys(controlEncounterBgmTracks).forEach(function(stage){var track=controlEncounterBgmTracks[stage];track.loop=true;track.volume=0.36;track.preload='none';track._maruAudioCategory='bgm';});
   var controlEncounterBgmActiveStage=null;
   function stopStoryNonBattleBgm(){
     [storyRouteBgmTracks,storyEndingBgmTracks].forEach(function(group){Object.keys(group).forEach(function(id){try{group[id].pause();group[id].currentTime=0;}catch(err){}});});
@@ -6928,13 +6937,13 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   // Dedicated Noah-past chapter themes supplied by the user.
   var noahPastDedicatedBgmTracks={
-    starryBeyond:new Audio('assets/audio/noah_past_starry_beyond.mp3'),
-    timeGears:new Audio('assets/audio/noah_past_time_gears.mp3'),
-    epilogue:new Audio('assets/audio/noah_past_epilogue.mp3')
+    starryBeyond:createLazyAudio('assets/audio/noah_past_starry_beyond.mp3'),
+    timeGears:createLazyAudio('assets/audio/noah_past_time_gears.mp3'),
+    epilogue:createLazyAudio('assets/audio/noah_past_epilogue.mp3')
   };
   Object.keys(noahPastDedicatedBgmTracks).forEach(function(id){
     var track=noahPastDedicatedBgmTracks[id];
-    track.loop=true;track.volume=0.38;track.preload='metadata';track._maruAudioCategory='bgm';
+    track.loop=true;track.volume=0.38;track.preload='none';track._maruAudioCategory='bgm';
   });
   function storyNoahPastBgmForNode(node){
     // The barrier-entry narration (hidden-barrier) is the exact point where the Mechanical Guardian theme begins.
@@ -7048,12 +7057,12 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   // Story-mode standard battles and versus-mode matches each own one looping
   // track for the complete encounter, including rounds and team-member KOs.
-  var storyModeBattleBgm = new Audio('assets/audio/story_battle_bgm.mp3');
-  var versusModeBattleBgm = new Audio('assets/audio/versus_battle_bgm.mp3');
+  var storyModeBattleBgm = createLazyAudio('assets/audio/story_battle_bgm.mp3');
+  var versusModeBattleBgm = createLazyAudio('assets/audio/versus_battle_bgm.mp3');
   [noahStoryBgm,storyModeBattleBgm,versusModeBattleBgm].forEach(function(track){track._maruAudioCategory='bgm';});
   Object.keys(heroEncounterBgmTracks).forEach(function(id){heroEncounterBgmTracks[id]._maruAudioCategory='bgm';});
-  storyModeBattleBgm.loop=true;storyModeBattleBgm.volume=0.35;storyModeBattleBgm.preload='metadata';
-  versusModeBattleBgm.loop=true;versusModeBattleBgm.volume=0.35;versusModeBattleBgm.preload='metadata';
+  storyModeBattleBgm.loop=true;storyModeBattleBgm.volume=0.35;storyModeBattleBgm.preload='none';
+  versusModeBattleBgm.loop=true;versusModeBattleBgm.volume=0.35;versusModeBattleBgm.preload='none';
   var storyModeBattleBgmActive=false,versusModeBattleBgmActive=false;
   function startOwnedBattleBgm(track,restart){
     stopStoryNonBattleBgm();
@@ -7202,20 +7211,20 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     storyModeBattleBgmActive=false;versusModeBattleBgmActive=false;
     storyNonBattleBgmActive=null;storyMusicContextActive=false;storyEndingBgmLocked=false;
   }
-  var aoiFreezeDestroySfx = new Audio('assets/audio/asset_070.mp3');
+  var aoiFreezeDestroySfx = createLazyAudio('assets/audio/asset_070.mp3');
   aoiFreezeDestroySfx.volume=0.9;
-  var aoiFreezeLockSfx = new Audio('assets/audio/asset_071.mp3');
+  var aoiFreezeLockSfx = createLazyAudio('assets/audio/asset_071.mp3');
   aoiFreezeLockSfx.volume=0.9;
-  var aoiPlaceSfx = new Audio('assets/audio/asset_072.mp3');
+  var aoiPlaceSfx = createLazyAudio('assets/audio/asset_072.mp3');
   aoiPlaceSfx.volume=0.9;
-  var aoiSkillVoice = new Audio('assets/audio/asset_073.mp3');
+  var aoiSkillVoice = createLazyAudio('assets/audio/asset_073.mp3');
   aoiSkillVoice.volume=1.0;
-  var aoiVictoryVoice = new Audio('assets/audio/asset_074.mp3');
+  var aoiVictoryVoice = createLazyAudio('assets/audio/asset_074.mp3');
   aoiVictoryVoice.volume=1.0;
 
   // Mika-only special-move magic sound, edited to fit the 2.1s magic-circle sequence.
-  var mikaMagicAudio = new Audio('assets/audio/asset_075.mp3');
-  mikaMagicAudio.preload='metadata';mikaMagicAudio.volume=1.0;
+  var mikaMagicAudio = createLazyAudio('assets/audio/asset_075.mp3');
+  mikaMagicAudio.preload='none';mikaMagicAudio.volume=1.0;
   var gameAudios=[kumariSkillVoice,kumariVictoryVoice,neriSkillVoice,neriVictoryVoice,chronoaSkillVoice,chronoaVictoryVoice,raynaSkillVoice,raynaVictoryVoice,elysiaSkillVoice,elysiaVictoryVoice,meltySkillVoice,meltyVictoryVoice,soraVictoryVoice,aoiVictoryVoice,aoiSkillVoice,aoiPlaceSfx,aoiFreezeLockSfx,aoiFreezeDestroySfx,mikaSkillVoice,mikaSkillSfx,lunaSkillVoice,lunaSkillSfx,haruSkillVoice,haruSkillSfx,haruMagicAudio,haruVictoryVoice,mikaVictoryVoice,lunaVictoryVoice,drawVoice,koVoice,welzaVictoryVoice,welzaSkillVoice,welzaBlackholeMagicAudio,mikaMagicAudio,lunaMagicAudio,mikaPlaceSfx,lunaPlaceSfx,haruPlaceSfx,normalBgm,battleBgm,noahStoryBgm,storyModeBattleBgm,versusModeBattleBgm,welzaPlaceVoice].concat(Object.keys(heroEncounterBgmTracks).map(function(id){return heroEncounterBgmTracks[id];}),Object.keys(storyRouteBgmTracks).map(function(id){return storyRouteBgmTracks[id];}),Object.keys(storyEndingBgmTracks).map(function(id){return storyEndingBgmTracks[id];}),Object.keys(controlEncounterBgmTracks).map(function(id){return controlEncounterBgmTracks[id];}),Object.keys(noahPastDedicatedBgmTracks).map(function(id){return noahPastDedicatedBgmTracks[id];}),hpChantVoiceAudios,fourHeroTempVoiceAudios);
   function applySoundSetting(){
     gameAudios.forEach(function(a){try{a.muted=!soundEnabled;if(!soundEnabled)a.pause();}catch(e){}});
@@ -7501,7 +7510,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.className='hp-ultimate-video-frame four-hero-ultimate-video';
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.controls=false;video.loop=false;video.autoplay=true;video.preload='metadata';
+    video.controls=false;video.loop=false;video.autoplay=true;video.preload='none';
     video.muted=!soundEnabled;video.volume=1;video.src=src;
     video.addEventListener('playing',startTsukuyomiVideoSound);
     function finish(){
@@ -7536,7 +7545,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=SORA_TORNADO_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7557,8 +7566,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   // Haru only: spatial-swap magic video, embedded for single-file use.
   var HARU_SWAP_MAGIC_VIDEO='assets/video/asset_077.webm';
   // Haru-only special-move magic sound, trimmed to match the spatial-swap magic animation.
-  var haruMagicAudio=new Audio('assets/audio/asset_078.mp3');
-  haruMagicAudio.preload='metadata';haruMagicAudio.volume=1.0;
+  var haruMagicAudio=createLazyAudio('assets/audio/asset_078.mp3');
+  haruMagicAudio.preload='none';haruMagicAudio.volume=1.0;
   function playHaruMagicAudio(){try{haruMagicAudio.pause();haruMagicAudio.currentTime=0;var p=haruMagicAudio.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function playHaruSwapMagic(done){
     var stage=document.getElementById('stage');
@@ -7568,7 +7577,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=HARU_SWAP_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7589,8 +7598,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   // Luna only: purple magic-circle video, embedded for single-file use.
   var LUNA_MAGIC_VIDEO='assets/video/asset_079.webm';
   // Luna-only magic effect sound; original separate audio is preserved.
-  var lunaMagicAudio=new Audio('assets/audio/asset_080.mp3');
-  lunaMagicAudio.preload='metadata';lunaMagicAudio.volume=0.95;
+  var lunaMagicAudio=createLazyAudio('assets/audio/asset_080.mp3');
+  lunaMagicAudio.preload='none';lunaMagicAudio.volume=0.95;
   function playLunaMagicAudio(){try{lunaMagicAudio.pause();lunaMagicAudio.currentTime=0;var p=lunaMagicAudio.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function playLunaMagic(done){
     var stage=document.getElementById('stage');
@@ -7600,7 +7609,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=LUNA_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7629,7 +7638,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=MIKA_MAGIC_CIRCLE_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7649,8 +7658,8 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   // Aoi only: blue ice magic-circle video, embedded for single-file use.
   var AOI_MAGIC_CIRCLE_VIDEO='assets/video/aoi_ultimate_freeze_lock.webm';
   // Aoi only: dedicated ice-freeze magic sound, trimmed to match the 2.1s magic-circle video.
-  var aoiMagicSfx = new Audio('assets/audio/asset_083.mp3');
-  aoiMagicSfx.preload='metadata';aoiMagicSfx.volume=1.0;
+  var aoiMagicSfx = createLazyAudio('assets/audio/asset_083.mp3');
+  aoiMagicSfx.preload='none';aoiMagicSfx.volume=1.0;
   function playAoiMagicCircle(done){
     if(soundEnabled){try{aoiMagicSfx.pause();aoiMagicSfx.currentTime=0;aoiMagicSfx.volume=1.0;var aoiMagicPlay=aoiMagicSfx.play();if(aoiMagicPlay&&aoiMagicPlay.catch)aoiMagicPlay.catch(function(){});}catch(err){}}
     var stage=document.getElementById('stage');
@@ -7660,7 +7669,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=AOI_MAGIC_CIRCLE_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7697,7 +7706,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     video.setAttribute('aria-hidden','true');
     video.setAttribute('playsinline','');
     video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';
+    video.muted=true;video.autoplay=true;video.preload='none';
     video.src=WELZA_BLACKHOLE_MAGIC_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);
@@ -7714,18 +7723,18 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     try{var playPromise=video.play();if(playPromise&&playPromise.catch)playPromise.catch(function(){finish();});}
     catch(err){finish();}
   }
-  var soraSkillVoice = new Audio('assets/audio/asset_086.mp3');
-  soraSkillVoice.preload='metadata';soraSkillVoice.volume=1.0;
-  var soraPlaceVoice = new Audio('assets/audio/asset_087.mp3');
-  soraPlaceVoice.preload='metadata';soraPlaceVoice.volume=0.8;
+  var soraSkillVoice = createLazyAudio('assets/audio/asset_086.mp3');
+  soraSkillVoice.preload='none';soraSkillVoice.volume=1.0;
+  var soraPlaceVoice = createLazyAudio('assets/audio/asset_087.mp3');
+  soraPlaceVoice.preload='none';soraPlaceVoice.volume=0.8;
   function playSoraPlaceSfx(){
     if(!soundEnabled)return;
     try{soraPlaceVoice.pause();soraPlaceVoice.currentTime=0;soraPlaceVoice.loop=false;soraPlaceVoice.volume=0.8;var p=soraPlaceVoice.play();if(p&&p.catch)p.catch(function(){});}catch(err){}
   }
-  var soraTornadoMagicSfx = new Audio('assets/audio/asset_088.mp3');
-  soraTornadoMagicSfx.preload='metadata';soraTornadoMagicSfx.volume=1.0;
-  var soraShuffleWindSfx = new Audio('assets/audio/asset_089.mp3');
-  soraShuffleWindSfx.preload='metadata';soraShuffleWindSfx.volume=1.0;soraShuffleWindSfx.loop=true;
+  var soraTornadoMagicSfx = createLazyAudio('assets/audio/asset_088.mp3');
+  soraTornadoMagicSfx.preload='none';soraTornadoMagicSfx.volume=1.0;
+  var soraShuffleWindSfx = createLazyAudio('assets/audio/asset_089.mp3');
+  soraShuffleWindSfx.preload='none';soraShuffleWindSfx.volume=1.0;soraShuffleWindSfx.loop=true;
   function playSoraTornadoSfx(){if(!soundEnabled)return;try{soraTornadoMagicSfx.pause();soraTornadoMagicSfx.currentTime=0;soraTornadoMagicSfx.volume=1.0;var p=soraTornadoMagicSfx.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function startSoraShuffleSfx(){if(!soundEnabled)return;try{soraShuffleWindSfx.pause();soraShuffleWindSfx.currentTime=0;soraShuffleWindSfx.loop=true;soraShuffleWindSfx.volume=1.0;var p=soraShuffleWindSfx.play();if(p&&p.catch)p.catch(function(){});}catch(err){}}
   function stopSoraShuffleSfx(){try{soraShuffleWindSfx.pause();soraShuffleWindSfx.currentTime=0;}catch(err){}}
@@ -7734,7 +7743,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null,soundStarted=false;
     video.className='chronoa-sacred-vision-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.muted=true;video.autoplay=true;video.preload='metadata';video.src=CHRONOA_MAGIC_VIDEO;
+    video.muted=true;video.autoplay=true;video.preload='none';video.src=CHRONOA_MAGIC_VIDEO;
     function startSyncedSound(){if(soundStarted)return;soundStarted=true;playChronoaSkillSfx();}
     // `playing` fires when the magic animation really begins, after the character cut-in.
     video.addEventListener('playing',startSyncedSound,{once:true});
@@ -7754,7 +7763,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='rayna-flare-magic-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.muted=!soundEnabled;video.volume=(NEW_SFX_VOLUMES.raynaDragon!==undefined?NEW_SFX_VOLUMES.raynaDragon:.88);video.autoplay=true;video.preload='metadata';video.src=RAYNA_DRAGON_VIDEO;
+    video.muted=!soundEnabled;video.volume=(NEW_SFX_VOLUMES.raynaDragon!==undefined?NEW_SFX_VOLUMES.raynaDragon:.88);video.autoplay=true;video.preload='none';video.src=RAYNA_DRAGON_VIDEO;
     function finish(){
       if(finished)return;finished=true;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
       video.pause();video.removeAttribute('src');try{video.load();}catch(err){}
@@ -9056,7 +9065,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var stage=document.getElementById('stage'),video=document.createElement('video'),finished=false,timer=null;
     video.className='melty-skill-transition-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='metadata';video.autoplay=true;video.src='assets/video/melty_skill_transition.webm';
+    video.preload='none';video.autoplay=true;video.src='assets/video/melty_skill_transition.webm';
     video.controls=false;video.loop=false;video.muted=false;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -9729,7 +9738,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
             ?'<img class="tsukuyomi-guard-overlay tsukuyomi-guard-fading" alt="月の結界" src="assets/illustration/tsukuyomi_guard_barrier.webp">'
             :'<span class="tsukuyomi-guard-halo" aria-hidden="true"></span><img class="tsukuyomi-guard-overlay" alt="月の結界" src="assets/illustration/tsukuyomi_guard_barrier.webp">')
           :(!shieldState.expired?'<img class="elysia-shield-overlay" alt="聖なる完全防御" src="'+ELYSIA_SHIELD_GIF+'">':'')):'';
-        var slimeState=neriSlimeAt(i),slimeMarkup=slimeState?'<video class="neri-slime-mark" aria-label="グラトニースライム" autoplay loop muted playsinline preload="metadata" src="'+IMG.neriSlime+'"></video>':'';
+        var slimeState=neriSlimeAt(i),slimeMarkup=slimeState?'<video class="neri-slime-mark" aria-label="グラトニースライム" autoplay loop muted playsinline preload="none" src="'+IMG.neriSlime+'"></video>':'';
         if(storyIsControlBodyBattle()){
           c.innerHTML=(board[i]?controlBodyMarkMarkup(i):'')+
             (isBlackholeParent(i)?'<img class="blackhole-mark'+(blackholeFading?' blackhole-fade-out':'')+'" alt="ブラックホール" src="'+WELZA_BLACKHOLE_GIF+'">':'')+
@@ -10029,7 +10038,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var stage=document.getElementById('stage'),video=document.createElement('video'),finished=false,timer=null;
     video.className='elysia-skill-transition-fx';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='metadata';video.autoplay=true;video.src=ELYSIA_PRAYER_VIDEO;
+    video.preload='none';video.autoplay=true;video.src=ELYSIA_PRAYER_VIDEO;
     video.controls=false;video.loop=false;video.muted=false;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -10297,7 +10306,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   var kumariSfxBank=Object.create(null);
   var KUMARI_SFX_FILES={place:'sfx_kumari_place.mp3',charge:'sfx_kumari_charge.mp3',impact:'sfx_kumari_impact.mp3',exit:'sfx_kumari_exit.mp3',finish:'sfx_kumari_finish.mp3'};
-  Object.keys(KUMARI_SFX_FILES).forEach(function(key){var audio=new Audio('assets/audio/'+KUMARI_SFX_FILES[key]);audio.preload='metadata';audio.volume=1;audio.muted=!soundEnabled;kumariSfxBank[key]=audio;});
+  Object.keys(KUMARI_SFX_FILES).forEach(function(key){var audio=createLazyAudio('assets/audio/'+KUMARI_SFX_FILES[key]);audio.preload='none';audio.volume=1;audio.muted=!soundEnabled;kumariSfxBank[key]=audio;});
   function playKumariSfx(key){
     if(!soundEnabled)return;
     var audio=kumariSfxBank[key];if(!audio)return;
@@ -10314,7 +10323,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='kumari-transition-video';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.autoplay=true;video.preload='metadata';video.loop=false;video.src='assets/video/kumari_skill_transition.webm';
+    video.autoplay=true;video.preload='none';video.loop=false;video.src='assets/video/kumari_skill_transition.webm';
     // Preserve the audio track embedded in the supplied WebM, subject to the game's sound setting.
     video.muted=!soundEnabled;video.volume=1;
     function finish(){
@@ -11316,7 +11325,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     var finished=false,timer=null;
     video.className='kumari-transition-video neri-summon-video';
     video.setAttribute('aria-hidden','true');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-    video.preload='metadata';video.autoplay=true;video.src='assets/video/neri_summon_transition.webm';
+    video.preload='none';video.autoplay=true;video.src='assets/video/neri_summon_transition.webm';
     video.controls=false;video.loop=false;video.muted=!soundEnabled;video.volume=1;
     function finish(){
       if(finished)return;clearUltimateVideoFrameTracking(video);if(timer)clearTimeout(timer);
@@ -15816,7 +15825,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   }
   function add(o){P.push(Object.assign({t0:performance.now(),life:800,vx:0,vy:0,g:0,sz:16},o));fxKick();}
   function fxKick(){
-    var st=document.getElementById('stage'),d=window.devicePixelRatio||1;
+    var st=document.getElementById('stage'),d=Math.min(2,window.devicePixelRatio||1);
     if(fxc.width!==Math.round(st.clientWidth*d)){fxc.width=Math.round(st.clientWidth*d);fxc.height=Math.round(st.clientHeight*d);}
     if(!fxRun){fxRun=true;requestAnimationFrame(fxFrame);}
   }
@@ -15928,7 +15937,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     fcx.restore();return true;
   }
   function fxFrame(now){
-    var d=window.devicePixelRatio||1;fcx.setTransform(d,0,0,d,0,0);fcx.clearRect(0,0,fxc.width,fxc.height);
+    var d=Math.min(2,window.devicePixelRatio||1);fcx.setTransform(d,0,0,d,0,0);fcx.clearRect(0,0,fxc.width,fxc.height);
     if(TR)drawTrace(now);
     P=P.filter(drawP);
     if(TR||P.length)requestAnimationFrame(fxFrame);else fxRun=false;
