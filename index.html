@@ -5551,11 +5551,11 @@ body>video.hp-ultimate-video-frame.four-hero-ultimate-video{position:fixed!impor
     try{audio.muted=false;audio.pause();audio.currentTime=0;audio.volume=1.0;var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){});}catch(err){}
   }
   /* Explicitly refresh Welza's selectable character-frame artwork with the supplied pixel-art image. */
-  IMG.sp.welza='assets/illustration/asset_048.webp';
+  IMG.sp.welza='assets/illustration/asset_017.webp';
   IMG.m.O.welza='assets/illustration/asset_049.webp';
   IMG.m.X.welza='assets/illustration/asset_050.webp';
   // Magic-control body: dedicated enemy-side X mark supplied by the user.
-  IMG.m.X.astra_core='assets/illustration/magic_control_enemy_mark.webp';
+  IMG.m.X.astra_core='assets/illustration/magic_control_mark.webp';
   // Chronoa: selectable portrait artwork (special move will be added later).
   IMG.sp.chronoa='assets/illustration/chronoa_portrait_user.webp';
   IMG.skillButton.chronoa='assets/illustration/asset_092.webp';
@@ -6061,10 +6061,10 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
   IMG.m.X.astra_core='assets/illustration/magic_control_mark.webp';
   // v233: use the four supplied full character illustrations for roster thumbnails and introduction art.
   if(IMG.profile){
-    IMG.profile.kagura='assets/illustration/profile_kagura_new.webp';
-    IMG.profile.orochi='assets/illustration/profile_orochi_new.webp';
-    IMG.profile.noah='assets/illustration/profile_noah_new.webp';
-    IMG.profile.tsukuyomi='assets/illustration/profile_tsukuyomi_new.webp';
+    IMG.profile.kagura='assets/illustration/profile_kagura_user.webp';
+    IMG.profile.orochi='assets/illustration/profile_orochi_user.webp';
+    IMG.profile.noah='assets/illustration/profile_noah_user.webp';
+    IMG.profile.tsukuyomi='assets/illustration/profile_tsukuyomi_user.webp';
   }
   IMG.chantCutin.orochi='assets/illustration/orochi_chant_cutin.webp';
   IMG.chantCutin.tsukuyomi='assets/illustration/tsukuyomi_chant_cutin.webp';
@@ -6805,7 +6805,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     welza:{src:'assets/illustration/winfx_welza_blackhole.webp',glow:'rgba(176,77,255,.95)',alt:'ヴェルザのブラックホールエフェクト'},
     chronoa:{src:'assets/illustration/winfx_chronoa_clock.webp',glow:'rgba(162,151,255,.92)',alt:'クロノアの時計エフェクト'},
     rayna:{src:'assets/illustration/winfx_rayna_fireball.webp',glow:'rgba(255,90,20,.96)',alt:'レイナの火球エフェクト'},
-    elysia:{src:'assets/illustration/winfx_elysia_cross.webp',glow:'rgba(255,220,119,.96)',alt:'エリシアの光の十字架エフェクト'},
+    elysia:{src:'assets/illustration/hp_line_elysia.webp',glow:'rgba(255,220,119,.96)',alt:'エリシアの光の十字架エフェクト'},
     melty:{src:'assets/illustration/winfx_melty_ribbon.webp',glow:'rgba(185,94,255,.94)',alt:'メルティのリボンエフェクト'},
     neri:{src:'assets/illustration/winfx_neri_slime.webp',glow:'rgba(126,255,105,.94)',alt:'ネリィのスライムエフェクト'},
     kagura:{src:'assets/illustration/kagura_combo_fx.webp',glow:'rgba(255,125,205,.96)',alt:'カグラの桜花エフェクト'},
@@ -6824,7 +6824,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     rayna:{src:'assets/illustration/hp_line_rayna.webp',glow:'rgba(255,90,20,.98)',alt:'レイナの炎ラインエフェクト'},
     elysia:{src:'assets/illustration/hp_line_elysia.webp',glow:'rgba(255,220,119,.98)',alt:'エリシアの聖光ラインエフェクト'},
     melty:{src:'assets/illustration/hp_line_melty.webp',glow:'rgba(185,94,255,.96)',alt:'メルティのゴシックリボンラインエフェクト'},
-    kumari:{src:'assets/illustration/hp_line_kumari.webp',glow:'rgba(255,87,24,.98)',alt:'クマリの炎爪ラインエフェクト'},
+    kumari:{src:'assets/illustration/hp_normal_slash.webp',glow:'rgba(255,87,24,.98)',alt:'クマリの炎爪ラインエフェクト'},
     neri:{src:'assets/illustration/hp_line_neri.webp',glow:'rgba(126,255,105,.96)',alt:'ネリィのスライムラインエフェクト'},
     kagura:{src:'assets/illustration/kagura_combo_fx.webp',glow:'rgba(255,125,205,.96)',alt:'カグラの桜花ラインエフェクト'},
     tsukuyomi:{src:'assets/illustration/tsukuyomi_combo_fx.webp',glow:'rgba(126,145,255,.96)',alt:'ツクヨミの月光ラインエフェクト'},
@@ -12975,10 +12975,10 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
     {type:'scene',chapter:'PROLOGUE • 月明かりの異変',background:'assets/illustration/title_world_archipelago.webp',lines:[
       {speaker:'narrator',text:'穏やかな日常が続く浮遊島の世界。ある夜、ミカの暮らす町の空に、見たことのない光が走った。'},
       {speaker:'mika',text:'なにあれ……？ いつもの星とは違うみたい。ちょっと見に行ってみようかな！'},
-      {speaker:'narrator',text:'光を追って森へ入ったミカ。その奥では、古い紋章が不気味な輝きを放っていた。',background:'assets/illustration/mika_seal_clearing.webp'},
-      {speaker:'aoi',text:'そこで止まって。遺跡の封印に触れたのはあなた？',background:'assets/illustration/mika_seal_clearing.webp'},
-      {speaker:'mika',text:'違うよ！ 私は光を追いかけてきただけ。……でも、あなたも何か知ってるんじゃない？',background:'assets/illustration/mika_seal_clearing.webp'},
-      {speaker:'aoi',text:'この魔力は普通じゃない。あなたが無関係かどうか、確かめさせてもらう。',background:'assets/illustration/mika_seal_clearing.webp'}]},
+      {speaker:'narrator',text:'光を追って森へ入ったミカ。その奥では、古い紋章が不気味な輝きを放っていた。',background:'assets/illustration/mika_seal_forest.webp'},
+      {speaker:'aoi',text:'そこで止まって。遺跡の封印に触れたのはあなた？',background:'assets/illustration/mika_seal_forest.webp'},
+      {speaker:'mika',text:'違うよ！ 私は光を追いかけてきただけ。……でも、あなたも何か知ってるんじゃない？',background:'assets/illustration/mika_seal_forest.webp'},
+      {speaker:'aoi',text:'この魔力は普通じゃない。あなたが無関係かどうか、確かめさせてもらう。',background:'assets/illustration/mika_seal_forest.webp'}]},
     {type:'battle',chapter:'PROLOGUE • 封印の森',location:'森の古代紋章',opponent:'aoi',reason:'遺跡の異変を調べるため、アオイがミカの力を試す。'},
     {type:'scene',chapter:'PROLOGUE • ひとつ目の出会い',background:'assets/illustration/title_world_archipelago.webp',join:'aoi',lines:[
       {speaker:'aoi',text:'……分かった。あなたは遺跡を壊しに来たわけじゃないのね。'},
@@ -13500,9 +13500,9 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
       {speaker:'narrator',text:'こうしてノアは、エリシアの教会に併設された孤児院で暮らすことになった。そこには、様々な年齢の子供たちが暮らしていた。'},
       {speaker:'narrator',text:'最初のノアは、子供たちとの接し方も分からず、いつも少し離れた場所で静かに過ごしていた。'},
       {speaker:'child',text:'ねえねえ、お姉ちゃん！ 一緒に遊ぼう！'},
-      {speaker:'noah',portrait:'assets/illustration/noah_after_chapter1_surprised.webp',text:'えっ……私ですか？'},
+      {speaker:'noah',portrait:'assets/illustration/noah_after_reunion_surprise.webp',text:'えっ……私ですか？'},
       {speaker:'child',text:'うん！ ずっと一人でいるから！'},
-      {speaker:'noah',portrait:'assets/illustration/noah_after_chapter1_bowed.webp',text:'いえ、私は……'},
+      {speaker:'noah',portrait:'assets/illustration/noah_after_reflection.webp',text:'いえ、私は……'},
       {speaker:'child',text:'じゃあ、こっち！ 早く早く！'},
       {speaker:'narrator',text:'手を引かれ、戸惑いながらも子供たちの輪に加わるノア。最初はぎこちなかった笑顔も、少しずつ自然なものへと変わっていった。'}]},
     {type:'scene',nodeId:'noah-after:chapter2:small-days',chapter:'アナザーストーリー：ノア • 第二章：小さな日常',background:'assets/illustration/noah_orphanage_hall.webp',fxTheme:'calm',lines:[
@@ -16054,7 +16054,7 @@ return {start:startIntro,unlock:unlockSound,playImpact:playImpact};
         img.className='kumari-claw-hit-img';
         img.alt='クマリの三連爪撃';
         img.draggable=false;
-        img.src='assets/illustration/kumari_claw_slash_overlay.webp';
+        img.src='assets/illustration/hp_normal_slash.webp';
         var size=Math.max(pos.w*1.52,52);
         img.style.left=pos.x+'px';img.style.top=pos.y+'px';
         img.style.width=size+'px';img.style.height=size+'px';
